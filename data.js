@@ -138,59 +138,50 @@ window.WHO_AM_I_DATA = {
   // "i" (Info)
   GUIDES: {
     en: {
-      title: 'How to Play — Who Am I?',
-      steps: [
-        '<strong>Setup:</strong> The room Host chooses the language, difficulty level, and max number of players (2 to 8), then starts the game.',
-        '<strong>Secret Animal:</strong> Each active player receives a random animal or bird. Everyone else can see your animal, while you only see <strong>???</strong>.',
-        '<strong>Ask Questions:</strong> On your turn, ask voice questions that can be answered with <strong>Yes</strong> or <strong>No</strong> (e.g., "Can I fly?", "Do I live in water?"). Tap <strong>💡 Hints</strong> if you need ideas.',
-        '<strong>Live Voting:</strong> Other players and spectators answer by voice and tap <strong>Yes / No / Maybe / Close!</strong> — voter avatars appear so everyone can see honest votes.',
-        '<strong>Guess & Win:</strong> When you know your animal, say it out loud! The Host taps <strong>✓ Correct</strong> to reveal your card and pass the turn.',
-        '<strong>Spectators & Moderation:</strong> Extra room members watch and vote as spectators. The Host can kick a player to spectator (✕) or mute troll voters (🚫).'
+      title: 'How to Play',
+      cards: [
+        { i: '🎭', t: 'Secret Animal', d: 'Everyone gets a random animal. Others see yours, you only see ???.' },
+        { i: '🎙️', t: 'Ask Yes/No', d: 'On your turn, ask voice questions like "Can I fly?" or "Do I swim?".' },
+        { i: '🗳️', t: 'Live Answers', d: 'Players & spectators tap Yes / No / Maybe / Close! with visible avatars.' },
+        { i: '🏆', t: 'Guess & Win', d: 'Say your animal out loud. The Host taps ✓ Correct to reveal your card.' }
       ]
     },
     ru: {
-      title: 'Как играть — Кто я?',
-      steps: [
-        '<strong>Настройка:</strong> Хост комнаты выбирает язык, уровень сложности и максимум игроков (от 2 до 8), затем запускает игру.',
-        '<strong>Секретное животное:</strong> Каждый активный игрок получает случайное животное или птицу. Все видят вашу карточку, а вы видите только <strong>???</strong>.',
-        '<strong>Вопросы:</strong> В свой ход задавайте вслух вопросы, на которые можно ответить <strong>Да</strong> или <strong>Нет</strong> («Я умею летать?», «Я живу в воде?»). Кнопка <strong>💡 Hints</strong> даст подсказки.',
-        '<strong>Голосование:</strong> Остальные игроки и зрители отвечают голосом и жмут <strong>Yes / No / Maybe / Close!</strong> — рядом видны аватарки проголосовавших.',
-        '<strong>Угадывание:</strong> Когда поймёте, кто вы, назовите животное вслух! Хост нажмёт <strong>✓ Correct</strong>, откроет вашу карточку и передаст ход.',
-        '<strong>Зрители и модерация:</strong> Остальные участники смотрят и голосуют. Хост может перевести игрока в зрители (✕) или заблокировать голосование троллю (🚫).'
+      title: 'Как играть',
+      cards: [
+        { i: '🎭', t: 'Секретное животное', d: 'Каждый получает случайное животное. Все видят ваше, а вы — только ???.' },
+        { i: '🎙️', t: 'Вопросы Да/Нет', d: 'В свой ход спрашивайте вслух: «Я умею летать?», «Я живу в воде?».' },
+        { i: '🗳️', t: 'Живые ответы', d: 'Игроки и зрители жмут Yes / No / Maybe / Close! со своими аватарками.' },
+        { i: '🏆', t: 'Угадай и победи', d: 'Назовите животное вслух. Хост нажмёт ✓ Correct, чтобы открыть карту.' }
       ]
     },
     uz: {
-      title: 'Qanday o\'ynaladi — Men kimman?',
-      steps: [
-        '<strong>Sozlash:</strong> Xona egasi (Host) tilni, qiyinlik darajasini va o\'yinchilar sonini (2 dan 8 gacha) tanlab o\'yinni boshlaydi.',
-        '<strong>Yashirin hayvon:</strong> Har bir o\'yinchiga tasodifiy hayvon yoki qush tushadi. Boshqalar sizning kartangizni ko\'radi, sizga esa faqat <strong>???</strong> ko\'rinadi.',
-        '<strong>Savol berish:</strong> Navbatingiz kelganda ovozli chatda faqat <strong>Ha</strong> yoki <strong>Yo\'q</strong> deb javob beriladigan savollar bering («Ucha olamanmi?», «Suvda yashaymanmi?»). Qiynalsangiz <strong>💡 Hints</strong> tugmasini bosing.',
-        '<strong>Jonli ovoz berish:</strong> Qolgan o\'yinchilar va tomoshabinlar ovozda javob beradi hamda <strong>Yes / No / Maybe / Close!</strong> tugmalarini bosadi. Kim qaysi javobni bosgani avatari bilan ko\'rinadi.',
-        '<strong>Topish:</strong> O\'zingizni kimligingizni bilgach, ovozda ayting! Host <strong>✓ Correct</strong> tugmasini bossa, kartangiz ochiladi va navbat keyingisiga o\'tadi.',
-        '<strong>Tomoshabinlar va nazorat:</strong> Ortiqcha ishtirokchilar tomosha qilib ovoz berishi mumkin. Host o\'yinchini tomoshabinga chiqarishi (✕) yoki yolg\'on ovoz beruvchini bloklashi (🚫) mumkin.'
+      title: 'Qanday o\'ynaladi',
+      cards: [
+        { i: '🎭', t: 'Yashirin hayvon', d: 'Hammaga tasodifiy hayvon tushadi. Boshqalar siznikini ko\'radi, sizga esa ???.' },
+        { i: '🎙️', t: 'Ha/Yo\'q savollar', d: 'Navbatingizda ovozda so\'rang: «Ucha olamanmi?», «Suvda yashaymanmi?».' },
+        { i: '🗳️', t: 'Jonli javoblar', d: 'O\'yinchilar va tomoshabinlar Yes / No / Maybe / Close! tugmasini bosadi.' },
+        { i: '🏆', t: 'Topish', d: 'Hayvon nomini ovozda ayting. Host ✓ Correct bossa, kartangiz ochiladi.' }
       ]
     },
     tr: {
-      title: 'Nasıl Oynanır — Ben Kimim?',
-      steps: [
-        '<strong>Kurulum:</strong> Oda sahibi (Host) dili, zorluk seviyesini ve maksimum oyuncu sayısını (2–8) seçip oyunu başlatır.',
-        '<strong>Gizli Hayvan:</strong> Her oyuncuya rastgele bir hayvan veya kuş verilir. Herkes sizin kartınızı görür, siz sadece <strong>???</strong> görürsünüz.',
-        '<strong>Soru Sorma:</strong> Sıranız geldiğinde sesli olarak sadece <strong>Evet</strong> veya <strong>Hayır</strong> ile cevaplanabilecek sorular sorun («Uçabilir miyim?»). Fikir için <strong>💡 Hints</strong> butonunu kullanın.',
-        '<strong>Canlı Oylama:</strong> Diğer oyuncular ve izleyiciler sesli cevap verir ve <strong>Yes / No / Maybe / Close!</strong> butonlarına basar. Kimin neye oy verdiği avatarıyla görünür.',
-        '<strong>Tahmin:</strong> Kim olduğunuzu bildiğinizde sesli söyleyin! Host <strong>✓ Correct</strong> butonuna basınca kartınız açılır ve sıra geçer.',
-        '<strong>İzleyiciler ve Yönetim:</strong> Diğer üyeler izleyip oy verebilir. Host bir oyuncuyu izleyici yapabilir (✕) veya yanlış oy verenleri engelleyebilir (🚫).'
+      title: 'Nasıl Oynanır',
+      cards: [
+        { i: '🎭', t: 'Gizli Hayvan', d: 'Herkese rastgele bir hayvan verilir. Başkaları sizinkini görür, siz ???.' },
+        { i: '🎙️', t: 'Evet/Hayır Sor', d: 'Sıranızda sesli sorun: «Uçabilir miyim?», «Suda mı yaşarım?».' },
+        { i: '🗳️', t: 'Canlı Oylama', d: 'Oyuncular ve izleyiciler Yes / No / Maybe / Close! ile cevap verir.' },
+        { i: '🏆', t: 'Tahmin Et', d: 'Hayvanınızı sesli söyleyin. Host ✓ Correct deyince kartınız açılır.' }
       ]
     },
     es: {
-      title: 'Cómo jugar — ¿Quién soy?',
-      steps: [
-        '<strong>Configuración:</strong> El anfitrión (Host) elige el idioma, el nivel y el máximo de jugadores (2 a 8), y comienza la partida.',
-        '<strong>Animal secreto:</strong> Cada jugador recibe un animal o ave al azar. Todos pueden ver tu carta menos tú, que solo ves <strong>???</strong>.',
-        '<strong>Haz preguntas:</strong> En tu turno, haz preguntas por voz de <strong>Sí</strong> o <strong>No</strong> («¿Puedo volar?», «¿Vivo en el agua?»). Pulsa <strong>💡 Hints</strong> si necesitas ideas.',
-        '<strong>Votación en vivo:</strong> Los demás jugadores y espectadores responden y pulsan <strong>Yes / No / Maybe / Close!</strong> con sus avatares visibles.',
-        '<strong>Adivina:</strong> Cuando sepas qué animal eres, dilo en voz alta. El Host pulsa <strong>✓ Correct</strong> para revelar tu carta y pasar el turno.',
-        '<strong>Espectadores y moderación:</strong> Los demás observan y votan. El Host puede sacar a un jugador a espectador (✕) o silenciar votos falsos (🚫).'
+      title: 'Cómo jugar',
+      cards: [
+        { i: '🎭', t: 'Animal secreto', d: 'Todos reciben un animal al azar. Otros ven el tuyo, tú solo ves ???.' },
+        { i: '🎙️', t: 'Pregunta Sí/No', d: 'En tu turno pregunta por voz: «¿Puedo volar?», «¿Vivo en el agua?».' },
+        { i: '🗳️', t: 'Votos en vivo', d: 'Jugadores y espectadores pulsan Yes / No / Maybe / Close! con avatar.' },
+        { i: '🏆', t: 'Adivina y gana', d: 'Di tu animal en voz alta. El Host pulsa ✓ Correct para revelar tu carta.' }
       ]
     }
   }
+  
 };
