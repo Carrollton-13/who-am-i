@@ -8,12 +8,12 @@
   <link rel="icon" type="image/png" href="icon.png" />
   <style>
     :root {
-      --bg: #14161a;
-      --panel: #1e2128;
-      --panel-light: #282c36;
-      --border: #333845;
-      --text: #eef0f4;
-      --muted: #9aa1b2;
+      --bg: #121418;
+      --panel: #1b1e25;
+      --panel-light: #252933;
+      --border: #2f3442;
+      --text: #f1f3f7;
+      --muted: #8e96a8;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --green: #22c55e;
@@ -31,12 +31,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
       display: flex;
       flex-direction: column;
-      padding: 10px 10px 56px;
+      padding: 10px 10px 54px;
     }
 
     /* Minimized Bar */
@@ -65,28 +66,55 @@
       gap: 10px;
     }
 
-    /* Lobby */
+    /* Minimalist Lobby */
     .lobby {
       width: 100%;
-      max-width: 400px;
+      max-width: 360px;
       margin: auto;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 13px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+      gap: 14px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.42);
     }
-    .lobby h2 { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .lobby p { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    .lobby-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lobby-head h2 {
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .status-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--panel-light);
+      color: var(--muted);
+    }
+    .status-pill.ready {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+    }
+    .lobby-wait {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      padding: 12px 4px;
+    }
 
     .field-label {
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      font-weight: 600;
       color: var(--muted);
       margin-bottom: 6px;
     }
@@ -105,11 +133,11 @@
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.14s;
     }
-    .seg-btn:hover { background: #323744; }
+    .seg-btn:hover { background: #2f3441; }
     .seg-btn.active {
-      background: rgba(59, 130, 246, 0.22);
+      background: rgba(59, 130, 246, 0.2);
       border-color: var(--accent);
       color: #93c5fd;
     }
@@ -117,7 +145,7 @@
     .btn-primary {
       width: 100%;
       border: none;
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 10px 14px;
       font-size: 14px;
       font-weight: 700;
@@ -138,16 +166,16 @@
       cursor: pointer;
       background: var(--panel-light);
       color: var(--text);
-      transition: all 0.15s;
+      transition: all 0.14s;
       white-space: nowrap;
     }
-    .btn-sm:hover { background: #353b4a; }
+    .btn-sm:hover { background: #313746; }
     .btn-sm.green { background: rgba(34, 197, 94, 0.18); border-color: var(--green); color: #86efac; }
-    .btn-sm.green:hover { background: rgba(34, 197, 94, 0.3); }
-    .btn-sm.red { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.6); color: #fca5a5; }
-    .btn-sm.red:hover { background: rgba(239, 68, 68, 0.28); }
+    .btn-sm.green:hover { background: rgba(34, 197, 94, 0.28); }
+    .btn-sm.red { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.55); color: #fca5a5; }
+    .btn-sm.red:hover { background: rgba(239, 68, 68, 0.26); }
 
-    /* Top Bar (Clean & Responsive) */
+    /* Top Bar */
     .turn-banner {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -159,70 +187,44 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .turn-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
+    .turn-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .turn-pill {
       font-size: 10.5px;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.22);
+      background: rgba(59, 130, 246, 0.2);
       color: #93c5fd;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
       flex-shrink: 0;
     }
-    .turn-pill.done { background: rgba(34, 197, 94, 0.22); color: #86efac; }
-
-    .turn-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .turn-pill.done { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .turn-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     /* Identity */
-    .user-id {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
+    .user-id { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
     .f4t-avatar {
-      width: 24px;
-      height: 24px;
-      border: none;
-      border-radius: 50%;
-      overflow: hidden;
-      flex-shrink: 0;
-      pointer-events: none;
+      width: 24px; height: 24px;
+      border: none; border-radius: 50%;
+      overflow: hidden; flex-shrink: 0; pointer-events: none;
     }
     .f4t-avatar.mini { width: 18px; height: 18px; }
     .f4t-name {
-      width: 108px;
-      height: 20px;
-      border: none;
-      overflow: hidden;
-      pointer-events: none;
+      width: 105px; height: 20px;
+      border: none; overflow: hidden; pointer-events: none;
     }
 
-    /* Cards Grid (Desktop) */
+    /* Cards Grid */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 9px;
     }
-
     .card {
-      position: relative;
       background: var(--panel);
       border: 2px solid var(--border);
       border-radius: 12px;
-      padding: 10px;
+      padding: 9px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -230,13 +232,12 @@
     }
     .card.is-turn {
       border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.35);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
     }
     .card.is-guessed {
       border-color: rgba(34, 197, 94, 0.55);
-      background: rgba(34, 197, 94, 0.06);
+      background: rgba(34, 197, 94, 0.05);
     }
-
     .card-top {
       display: flex;
       align-items: center;
@@ -244,59 +245,38 @@
       gap: 4px;
     }
     .kick-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.15s;
+      width: 22px; height: 22px;
+      border-radius: 6px; border: none;
+      background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 700;
+      cursor: pointer; display: flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .kick-btn:hover {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: rgba(239, 68, 68, 0.5);
-      color: #fca5a5;
-    }
+    .kick-btn:hover { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
 
     .card-word {
       background: var(--panel-light);
       border-radius: 9px;
-      padding: 10px 8px;
+      padding: 10px 6px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      min-height: 70px;
+      gap: 3px;
+      min-height: 68px;
     }
     .card-emoji { font-size: 28px; line-height: 1.1; }
     .card-text { font-size: 14px; font-weight: 700; word-break: break-word; }
-    .card-secret { font-size: 21px; font-weight: 800; letter-spacing: 3px; color: var(--muted); }
-    .card-sub { font-size: 11px; color: var(--muted); }
-    .card.is-guessed .card-sub { color: #86efac; font-weight: 600; }
-
-    .scroll-hint {
-      display: none;
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      opacity: 0.8;
-    }
+    .card-secret { font-size: 22px; font-weight: 800; letter-spacing: 3px; color: var(--muted); }
+    .card-done { font-size: 11px; color: #86efac; font-weight: 600; }
 
     /* Voting Panel */
     .vote-panel {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -313,32 +293,31 @@
       font-size: 12px;
       color: #fca5a5;
       background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.35);
       border-radius: 8px;
-      padding: 6px 10px;
+      padding: 6px;
       text-align: center;
       font-weight: 600;
     }
     .vote-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 7px;
     }
     .vote-btn {
       background: var(--panel-light);
       border: 1.5px solid var(--border);
       border-radius: 9px;
-      padding: 8px 6px;
+      padding: 7px 5px;
       color: var(--text);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 5px;
-      transition: all 0.15s;
+      transition: all 0.14s;
     }
-    .vote-btn:hover:not(:disabled) { transform: translateY(-1px); background: #313644; }
-    .vote-btn:disabled { cursor: default; opacity: 0.7; }
+    .vote-btn:hover:not(:disabled) { background: #303543; }
+    .vote-btn:disabled { cursor: default; opacity: 0.72; }
 
     .vote-btn.yes.selected { border-color: var(--green); background: rgba(34, 197, 94, 0.16); }
     .vote-btn.no.selected { border-color: var(--red); background: rgba(239, 68, 68, 0.16); }
@@ -349,18 +328,17 @@
     .vote-count { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,0.1); }
     .vote-avatars { display: flex; align-items: center; justify-content: center; gap: 3px; min-height: 18px; flex-wrap: wrap; }
 
-    /* Moderation Drawer (Mute / Unmute Voters) */
+    /* Moderation Box */
     .mod-box {
-      background: #17191f;
+      background: #14161c;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
-    .mod-title { font-size: 11.5px; font-weight: 700; color: var(--muted); }
-    .mod-list { display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; }
+    .mod-list { display: flex; flex-direction: column; gap: 5px; max-height: 140px; overflow-y: auto; }
     .mod-row {
       display: flex;
       align-items: center;
@@ -371,12 +349,12 @@
       gap: 8px;
     }
 
-    /* Question Hints */
+    /* Hints */
     .hints-box {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -389,14 +367,12 @@
       border-radius: 999px;
     }
 
-    /* Fixed Bottom Bar with Prominent Info (i) Button */
+    /* Bottom Info Bar */
     .bottom-bar {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 0; right: 0; bottom: 0;
       padding: 8px 12px;
-      background: linear-gradient(to top, var(--bg) 70%, transparent);
+      background: linear-gradient(to top, var(--bg) 72%, transparent);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -412,25 +388,24 @@
       background: var(--panel);
       border: 1.5px solid var(--accent);
       color: var(--text);
-      padding: 6px 14px 6px 8px;
+      padding: 5px 13px 5px 7px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-      transition: transform 0.15s, background 0.15s;
+      transition: transform 0.14s, background 0.14s;
     }
     .info-fab:hover { background: var(--panel-light); transform: translateY(-1px); }
     .info-circle {
-      width: 22px;
-      height: 22px;
+      width: 20px; height: 20px;
       border-radius: 50%;
       background: var(--accent);
       color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       font-style: italic;
       font-family: Georgia, serif;
@@ -439,14 +414,15 @@
       pointer-events: auto;
       font-size: 11px;
       color: var(--muted);
-      opacity: 0.7;
+      opacity: 0.65;
     }
 
-    /* Info Modal */
+    /* Clean Visual Info Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -456,17 +432,17 @@
     .modal-backdrop.open { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 440px;
-      max-height: 85vh;
+      max-width: 400px;
+      max-height: 86vh;
       overflow-y: auto;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+      box-shadow: 0 18px 44px rgba(0,0,0,0.6);
     }
     .modal-head {
       display: flex;
@@ -474,64 +450,69 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .modal-head h3 { font-size: 15.5px; font-weight: 700; }
+    .modal-head h3 { font-size: 16px; font-weight: 700; }
     .modal-close {
-      width: 28px;
-      height: 28px;
+      width: 28px; height: 28px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--panel-light);
       color: var(--text);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
-    .guide-list {
+    .guide-cards {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      padding-left: 18px;
-      font-size: 13px;
-      line-height: 1.45;
-      color: #d7dce5;
+      gap: 8px;
     }
-    .guide-list strong { color: #ffffff; }
+    .guide-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--panel-light);
+      border-radius: 10px;
+      padding: 10px 11px;
+    }
+    .guide-icon {
+      font-size: 20px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .guide-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .guide-title { font-size: 13px; font-weight: 700; color: #fff; }
+    .guide-desc { font-size: 12.5px; color: var(--muted); line-height: 1.38; }
 
     .hidden { display: none !important; }
 
-    /* Mobile & Small Screen: Horizontal Side-Scroll for Player Cards + Compact Top Bar */
+    /* Mobile: Horizontal Scroll Cards + Clean Top Bar */
     @media (max-width: 640px) {
-      body { padding: 8px 8px 54px; }
+      body { padding: 8px 8px 52px; }
 
-      .turn-banner {
-        padding: 8px 10px;
-        gap: 6px;
-      }
-      .turn-left { width: 100%; justify-content: flex-start; }
+      .turn-banner { padding: 8px 10px; gap: 6px; }
+      .turn-left { width: 100%; }
       .turn-actions { width: 100%; justify-content: space-between; }
-      .turn-actions .btn-sm { flex: 1; text-align: center; padding: 6px 6px; font-size: 11.5px; }
+      .turn-actions .btn-sm { flex: 1; text-align: center; padding: 6px 5px; font-size: 11.5px; }
 
-      /* Yon tarafga silliq skroll */
       .cards-grid {
         display: flex;
         flex-wrap: nowrap;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         -webkit-overflow-scrolling: touch;
-        gap: 9px;
-        padding-bottom: 6px;
+        gap: 8px;
+        padding-bottom: 5px;
       }
-      .cards-grid::-webkit-scrollbar { height: 5px; }
+      .cards-grid::-webkit-scrollbar { height: 4px; }
       .cards-grid::-webkit-scrollbar-track { background: var(--panel); border-radius: 99px; }
-      .cards-grid::-webkit-scrollbar-thumb { background: #454b5c; border-radius: 99px; }
+      .cards-grid::-webkit-scrollbar-thumb { background: #43495a; border-radius: 99px; }
 
-      .card {
-        flex: 0 0 162px;
-        scroll-snap-align: start;
-        padding: 9px;
-      }
-      .f4t-name { width: 88px; }
-      .scroll-hint.visible { display: block; }
+      .card { flex: 0 0 154px; scroll-snap-align: start; padding: 8px; }
+      .f4t-name { width: 84px; }
 
       .vote-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
       .vote-btn { padding: 7px 5px; }
@@ -547,8 +528,12 @@
   <div class="app">
     <!-- 1. Lobby -->
     <div id="lobbyView" class="lobby">
-      <h2>🦁 Who Am I?</h2>
-      <p id="lobbyDesc">Connecting to room...</p>
+      <div class="lobby-head">
+        <h2>🦁 Who Am I?</h2>
+        <span id="roomPill" class="status-pill">Connecting...</span>
+      </div>
+
+      <div id="guestWait" class="lobby-wait hidden">Waiting for host...</div>
 
       <div id="hostSetup" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
         <div>
@@ -557,7 +542,7 @@
         </div>
 
         <div>
-          <div class="field-label">Difficulty (Animals &amp; Birds)</div>
+          <div class="field-label">Level</div>
           <div id="levelGroup" class="seg cols-3">
             <button type="button" class="seg-btn active" data-val="easy">Easy</button>
             <button type="button" class="seg-btn" data-val="medium">Medium</button>
@@ -566,7 +551,7 @@
         </div>
 
         <div>
-          <div class="field-label">Max Players (Others Spectate &amp; Vote)</div>
+          <div class="field-label">Players</div>
           <div id="maxPlayersGroup" class="seg cols-7">
             <button type="button" class="seg-btn" data-val="2">2</button>
             <button type="button" class="seg-btn" data-val="3">3</button>
@@ -584,7 +569,6 @@
 
     <!-- 2. Game View -->
     <div id="gameView" class="hidden" style="display:flex; flex-direction:column; gap:9px;">
-      <!-- Top Turn Bar -->
       <div class="turn-banner">
         <div class="turn-left">
           <span id="turnPill" class="turn-pill">Turn</span>
@@ -598,21 +582,16 @@
         </div>
       </div>
 
-      <!-- Optional Question Hints -->
       <div id="hintsBox" class="hints-box hidden"></div>
-
-      <!-- Players Cards (Grid on desktop, horizontal scroll on mobile) -->
       <div id="cardsGrid" class="cards-grid"></div>
-      <div id="scrollHint" class="scroll-hint">← Swipe sideways to see all players →</div>
 
-      <!-- Live Voting Bar -->
       <div id="votePanel" class="vote-panel">
         <div class="vote-head">
-          <span id="voteRoleLabel">Answer the question:</span>
+          <span id="voteRoleLabel">Answer:</span>
           <button id="modVotersBtn" type="button" class="btn-sm hidden">🚫 Voters</button>
         </div>
 
-        <div id="mutedNotice" class="muted-banner hidden">Your voting has been disabled by the Host.</div>
+        <div id="mutedNotice" class="muted-banner hidden">Voting disabled by Host</div>
 
         <div class="vote-grid">
           <button type="button" class="vote-btn yes" data-vote="yes">
@@ -628,30 +607,28 @@
             <div class="vote-avatars" id="av-maybe"></div>
           </button>
           <button type="button" class="vote-btn close" data-vote="close">
-            <div class="vote-top"><span>🔥 Close!</span><span class="vote-count" id="cnt-close">0</span></div>
+            <div class="vote-top"><span>🔥 Close</span><span class="vote-count" id="cnt-close">0</span></div>
             <div class="vote-avatars" id="av-close"></div>
           </button>
         </div>
 
-        <!-- Host Voter Moderation Panel -->
         <div id="modBox" class="mod-box hidden">
-          <div class="mod-title">Mute or unmute voters (stops fake/troll votes):</div>
           <div id="modList" class="mod-list"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Fixed Bottom Info Bar -->
+  <!-- Bottom Bar -->
   <div class="bottom-bar">
-    <button id="infoBtn" type="button" class="info-fab" aria-label="How to Play">
+    <button id="infoBtn" type="button" class="info-fab">
       <span class="info-circle">i</span>
       <span>How to Play</span>
     </button>
     <span class="credit-inline">by Carrollton</span>
   </div>
 
-  <!-- Multi-language Info Modal -->
+  <!-- Clean Visual Info Modal -->
   <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
@@ -659,8 +636,7 @@
         <button id="closeInfoBtn" type="button" class="modal-close">✕</button>
       </div>
       <div id="guideLangGroup" class="seg cols-5"></div>
-      <ol id="guideSteps" class="guide-list"></ol>
-      <div style="text-align:center;font-size:11px;color:var(--muted);opacity:0.7;">by Carrollton</div>
+      <div id="guideCards" class="guide-cards"></div>
     </div>
   </div>
 
@@ -670,10 +646,7 @@
       'use strict';
 
       const DATA = window.WHO_AM_I_DATA;
-      if (!DATA) {
-        document.getElementById('lobbyDesc').textContent = 'Error: data.js not found.';
-        return;
-      }
+      if (!DATA) return;
 
       const PARENT_ORIGIN = 'https://www.free4talk.com';
       const CLIENT_URL = 'https://www.free4talk.com/external-app-client.html';
@@ -692,18 +665,16 @@
       let guideLang = 'en';
       let showHints = false;
       let showModBox = false;
-
-      // Host authoritative secret map (Anti-Cheat)
       let hostSecrets = {};
 
       let gameState = {
-        phase: 'lobby', // 'lobby' | 'playing' | 'finished'
+        phase: 'lobby',
         lang: 'en',
         level: 'easy',
-        players: [],    // [{ id, word: {e, text} | null, guessed: bool }]
+        players: [],
         turnIndex: 0,
-        votes: {},      // { voterId: 'yes' | 'no' | 'maybe' | 'close' }
-        mutedVoters: [] // [userId, ...]
+        votes: {},
+        mutedVoters: []
       };
 
       let lastTurnRenderId = null;
@@ -712,7 +683,8 @@
       // DOM
       const minStatus = document.getElementById('minStatus');
       const lobbyView = document.getElementById('lobbyView');
-      const lobbyDesc = document.getElementById('lobbyDesc');
+      const roomPill = document.getElementById('roomPill');
+      const guestWait = document.getElementById('guestWait');
       const hostSetup = document.getElementById('hostSetup');
       const langGroup = document.getElementById('langGroup');
       const startBtn = document.getElementById('startBtn');
@@ -725,7 +697,6 @@
       const nextTurnBtn = document.getElementById('nextTurnBtn');
       const newRoundBtn = document.getElementById('newRoundBtn');
       const cardsGrid = document.getElementById('cardsGrid');
-      const scrollHint = document.getElementById('scrollHint');
       const votePanel = document.getElementById('votePanel');
       const voteRoleLabel = document.getElementById('voteRoleLabel');
       const mutedNotice = document.getElementById('mutedNotice');
@@ -737,11 +708,8 @@
       const closeInfoBtn = document.getElementById('closeInfoBtn');
       const guideLangGroup = document.getElementById('guideLangGroup');
       const guideTitle = document.getElementById('guideTitle');
-      const guideSteps = document.getElementById('guideSteps');
+      const guideCards = document.getElementById('guideCards');
 
-      /***********************************************************
-       * 1. HELPERS & FREE4TALK PROTOCOL
-       ***********************************************************/
       function normalizeId(raw) {
         if (typeof raw === 'string' && raw.trim()) return raw.trim();
         if (typeof raw === 'number' && Number.isFinite(raw)) return String(raw);
@@ -754,9 +722,7 @@
         return 'GUEST';
       }
 
-      function isOwner() {
-        return room.me && room.me.role === 'OWNER';
-      }
+      function isOwner() { return room.me && room.me.role === 'OWNER'; }
 
       function getOwnerId() {
         const owner = room.participants.find((p) => p.role === 'OWNER' && p.id !== room.me.id);
@@ -776,12 +742,7 @@
         if (!isEmbedded) return;
         const recipients = Array.isArray(targetIds) ? targetIds : getOtherIds();
         if (!recipients.length) return;
-        postToParent({
-          cmd: 'MESSAGE',
-          protocol: 'TCP',
-          to: recipients.join('|'),
-          data: data
-        });
+        postToParent({ cmd: 'MESSAGE', protocol: 'TCP', to: recipients.join('|'), data });
       }
 
       function buildStateForViewer(viewerId) {
@@ -823,12 +784,12 @@
 
         const nm = document.createElement('iframe');
         nm.className = 'f4t-name';
-        nm.style.width = (nameWidth || 105) + 'px';
+        nm.style.width = (nameWidth || 100) + 'px';
         nm.src = CLIENT_URL +
           '?type=name&id=' + encodeURIComponent(userId) +
           '&fontFamily=' + encodeURIComponent(CLIENT_FONT) +
-          '&fontSize=12.5px&fontWeight=600&lineHeight=20px&width=' + (nameWidth || 105) + 'px' +
-          '&color=%23eef0f4&whiteSpace=nowrap&overflow=hidden&textOverflow=ellipsis';
+          '&fontSize=12.5px&fontWeight=600&lineHeight=20px&width=' + (nameWidth || 100) + 'px' +
+          '&color=%23f1f3f7&whiteSpace=nowrap&overflow=hidden&textOverflow=ellipsis';
         nm.setAttribute('sandbox', 'allow-scripts allow-same-origin');
         nm.setAttribute('allowtransparency', 'true');
         nm.setAttribute('scrolling', 'no');
@@ -850,9 +811,6 @@
         return av;
       }
 
-      /***********************************************************
-       * 2. GAME LOGIC & MODERATION (HOST AUTHORITATIVE)
-       ***********************************************************/
       function shuffle(arr) {
         const copy = arr.slice();
         for (let i = copy.length - 1; i > 0; i--) {
@@ -865,13 +823,11 @@
       }
 
       function getCurrentPlayer() {
-        if (!gameState.players.length) return null;
-        return gameState.players[gameState.turnIndex] || null;
+        return gameState.players.length ? (gameState.players[gameState.turnIndex] || null) : null;
       }
 
       function findNextUnguessedIndex(fromIdx) {
         const len = gameState.players.length;
-        if (!len) return -1;
         for (let step = 1; step <= len; step++) {
           const idx = (fromIdx + step) % len;
           if (!gameState.players[idx].guessed) return idx;
@@ -881,10 +837,8 @@
 
       function startGame() {
         if (!isOwner() || room.participants.length < 2) return;
-
         const maxCount = Math.min(8, Math.max(2, setup.maxPlayers));
         const otherIds = shuffle(room.participants.filter((p) => p.id !== room.me.id).map((p) => p.id));
-        // Host + random room participants up to maxCount; rest become spectators
         const selectedIds = shuffle([room.me.id].concat(otherIds.slice(0, maxCount - 1)));
 
         const pool = shuffle(DATA.ANIMALS[setup.level] || DATA.ANIMALS.easy);
@@ -901,7 +855,7 @@
           phase: 'playing',
           lang: setup.lang,
           level: setup.level,
-          players: players,
+          players,
           turnIndex: 0,
           votes: {},
           mutedVoters: []
@@ -925,25 +879,20 @@
         if (!isOwner() || gameState.phase !== 'playing') return;
         const curr = getCurrentPlayer();
         if (!curr) return;
-
         curr.guessed = true;
         if (hostSecrets[curr.id]) curr.word = hostSecrets[curr.id];
         gameState.votes = {};
-
         const nextIdx = findNextUnguessedIndex(gameState.turnIndex);
         if (nextIdx === -1) gameState.phase = 'finished';
         else gameState.turnIndex = nextIdx;
-
         broadcastPersonalizedState();
         renderAll();
       }
 
-      // Kick active player -> becomes spectator (can watch & vote)
       function hostKickPlayer(targetId) {
         if (!isOwner() || gameState.phase !== 'playing') return;
         const idx = gameState.players.findIndex((p) => p.id === targetId);
         if (idx === -1) return;
-
         const wasCurrentTurn = idx === gameState.turnIndex;
         gameState.players.splice(idx, 1);
         delete hostSecrets[targetId];
@@ -953,9 +902,8 @@
           gameState.turnIndex = 0;
           gameState.votes = {};
         } else {
-          if (idx < gameState.turnIndex) {
-            gameState.turnIndex -= 1;
-          } else if (wasCurrentTurn) {
+          if (idx < gameState.turnIndex) gameState.turnIndex -= 1;
+          else if (wasCurrentTurn) {
             gameState.votes = {};
             if (gameState.turnIndex >= gameState.players.length) gameState.turnIndex = 0;
             if (gameState.players[gameState.turnIndex].guessed) {
@@ -965,17 +913,14 @@
             }
           }
         }
-
         broadcastPersonalizedState();
         renderAll();
       }
 
-      // Mute / Unmute troll voter (cannot vote)
       function hostToggleMuteVoter(targetId) {
         if (!isOwner() || !targetId || targetId === room.me.id) return;
         const list = gameState.mutedVoters || [];
-        const exists = list.includes(targetId);
-        if (exists) {
+        if (list.includes(targetId)) {
           gameState.mutedVoters = list.filter((id) => id !== targetId);
         } else {
           gameState.mutedVoters = list.concat([targetId]);
@@ -1008,15 +953,11 @@
         if ((gameState.mutedVoters || []).includes(voterId)) return;
         const curr = getCurrentPlayer();
         if (!curr || curr.id === voterId) return;
-
         if (gameState.votes[voterId] === voteVal) delete gameState.votes[voterId];
         else gameState.votes[voterId] = voteVal;
         renderVotes();
       }
 
-      /***********************************************************
-       * 3. RENDERING
-       ***********************************************************/
       function buildLanguageSelectors() {
         langGroup.innerHTML = '';
         guideLangGroup.innerHTML = '';
@@ -1040,7 +981,19 @@
       function renderGuideModal() {
         const g = DATA.GUIDES[guideLang] || DATA.GUIDES.en;
         guideTitle.textContent = g.title;
-        guideSteps.innerHTML = g.steps.map((s) => `<li>${s}</li>`).join('');
+        guideCards.innerHTML = '';
+        (g.cards || []).forEach((c) => {
+          const item = document.createElement('div');
+          item.className = 'guide-item';
+          item.innerHTML = `
+            <div class="guide-icon">${c.i}</div>
+            <div class="guide-body">
+              <div class="guide-title">${c.t}</div>
+              <div class="guide-desc">${c.d}</div>
+            </div>
+          `;
+          guideCards.appendChild(item);
+        });
         guideLangGroup.querySelectorAll('.seg-btn').forEach((b) => {
           b.classList.toggle('active', b.dataset.val === guideLang);
         });
@@ -1054,32 +1007,29 @@
         minStatus.textContent = 'Lobby';
 
         if (!isEmbedded) {
-          lobbyDesc.textContent = 'Open inside a Free4Talk room to play with friends. Tap "How to Play" below for rules.';
+          roomPill.textContent = 'Room only';
+          roomPill.className = 'status-pill';
+          guestWait.textContent = 'Open inside a Free4Talk room';
+          guestWait.classList.remove('hidden');
           hostSetup.classList.add('hidden');
           return;
         }
 
         const count = room.participants.length;
+        roomPill.textContent = `${count} in room`;
+        roomPill.className = 'status-pill' + (count >= 2 ? ' ready' : '');
+
         if (!isOwner()) {
-          lobbyDesc.textContent = 'Waiting for host to start...';
+          guestWait.textContent = 'Waiting for host...';
+          guestWait.classList.remove('hidden');
           hostSetup.classList.add('hidden');
           return;
         }
 
+        guestWait.classList.add('hidden');
         hostSetup.classList.remove('hidden');
-        if (count < 2) {
-          lobbyDesc.textContent = 'Need at least 2 people in the room to start.';
-          startBtn.disabled = true;
-          startBtn.textContent = 'Waiting for Players (1/2)';
-        } else {
-          const activeCount = Math.min(setup.maxPlayers, count);
-          const specCount = count - activeCount;
-          lobbyDesc.textContent = specCount > 0
-            ? `${activeCount} players will play, ${specCount} will watch & vote.`
-            : `${count} players ready. Everyone gets a random animal or bird.`;
-          startBtn.disabled = false;
-          startBtn.textContent = 'Start Game';
-        }
+        startBtn.disabled = count < 2;
+        startBtn.textContent = count < 2 ? 'Need 2+ Players' : 'Start Game';
       }
 
       function renderHints() {
@@ -1102,21 +1052,19 @@
         modList.innerHTML = '';
         const others = room.participants.filter((p) => p.id !== room.me.id);
         if (!others.length) {
-          modList.innerHTML = '<div style="font-size:12px;color:var(--muted);">No other users in room.</div>';
+          modList.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:4px;">No other users</div>';
           return;
         }
-
         const mutedSet = new Set(gameState.mutedVoters || []);
         others.forEach((p) => {
           const row = document.createElement('div');
           row.className = 'mod-row';
           row.appendChild(createIdentity(p.id, 130));
-
           const isMuted = mutedSet.has(p.id);
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'btn-sm ' + (isMuted ? 'green' : 'red');
-          btn.textContent = isMuted ? 'Unmute' : 'Mute Vote';
+          btn.textContent = isMuted ? 'Unmute' : 'Mute';
           btn.onclick = () => hostToggleMuteVoter(p.id);
           row.appendChild(btn);
           modList.appendChild(row);
@@ -1134,24 +1082,20 @@
         mutedNotice.classList.toggle('hidden', !amMuted);
         modVotersBtn.classList.toggle('hidden', !isOwner());
 
-        if (isMyTurn) voteRoleLabel.textContent = 'Listen & watch live answers:';
-        else if (amSpectator) voteRoleLabel.textContent = '👀 Spectator — vote honestly:';
-        else voteRoleLabel.textContent = 'Answer the question:';
+        if (isMyTurn) voteRoleLabel.textContent = 'Answers:';
+        else if (amSpectator) voteRoleLabel.textContent = '👀 Spectator:';
+        else voteRoleLabel.textContent = 'Answer:';
 
         ['yes', 'no', 'maybe', 'close'].forEach((type) => {
           const btn = votePanel.querySelector(`.vote-btn.${type}`);
           const cntEl = document.getElementById('cnt-' + type);
           const avEl = document.getElementById('av-' + type);
-
           const voters = Object.keys(gameState.votes).filter((uid) => gameState.votes[uid] === type);
           cntEl.textContent = String(voters.length);
           btn.disabled = disabled;
           btn.classList.toggle('selected', gameState.votes[room.me.id] === type);
-
           avEl.innerHTML = '';
-          voters.slice(0, 6).forEach((uid) => {
-            avEl.appendChild(createMiniAvatar(uid));
-          });
+          voters.slice(0, 6).forEach((uid) => avEl.appendChild(createMiniAvatar(uid)));
         });
       }
 
@@ -1164,22 +1108,22 @@
         const isMyTurn = Boolean(!isFinished && curr && curr.id === room.me.id);
 
         if (isFinished) {
-          turnPill.textContent = 'Finished';
+          turnPill.textContent = 'Done';
           turnPill.classList.add('done');
           if (lastTurnRenderId !== '__DONE__') {
             lastTurnRenderId = '__DONE__';
-            turnUserSlot.innerHTML = '<span style="font-size:13px;font-weight:700;">Round complete!</span>';
+            turnUserSlot.innerHTML = '<span style="font-size:13px;font-weight:700;">Round finished</span>';
           }
           minStatus.textContent = 'Finished';
         } else if (curr) {
-          turnPill.textContent = isMyTurn ? 'Your Turn' : 'Asking';
+          turnPill.textContent = isMyTurn ? 'Your Turn' : 'Turn';
           turnPill.classList.remove('done');
           if (lastTurnRenderId !== curr.id) {
             lastTurnRenderId = curr.id;
             turnUserSlot.innerHTML = '';
             turnUserSlot.appendChild(createIdentity(curr.id, 120));
           }
-          minStatus.textContent = isMyTurn ? 'Your turn!' : 'Playing';
+          minStatus.textContent = isMyTurn ? 'Your turn' : 'Playing';
         }
 
         const canConfirm = !isFinished && curr && (isOwner() || (curr.id === getOwnerId() && room.me.id !== curr.id));
@@ -1191,7 +1135,6 @@
 
         renderHints();
 
-        // Cards DOM (rebuild only if player list or owner role changed)
         const structureKey = gameState.players.map((p) => p.id).join('|') + '|' + (isOwner() ? '1' : '0');
         if (structureKey !== lastCardsStructureKey) {
           lastCardsStructureKey = structureKey;
@@ -1203,13 +1146,13 @@
 
             const top = document.createElement('div');
             top.className = 'card-top';
-            top.appendChild(createIdentity(p.id, 95));
+            top.appendChild(createIdentity(p.id, 92));
 
             if (isOwner()) {
               const kick = document.createElement('button');
               kick.type = 'button';
               kick.className = 'kick-btn';
-              kick.title = 'Move player to spectator';
+              kick.title = 'Kick to spectator';
               kick.textContent = '✕';
               kick.onclick = () => hostKickPlayer(p.id);
               top.appendChild(kick);
@@ -1217,14 +1160,11 @@
 
             const wordBox = document.createElement('div');
             wordBox.className = 'card-word';
-
             card.appendChild(top);
             card.appendChild(wordBox);
             cardsGrid.appendChild(card);
           });
         }
-
-        scrollHint.classList.toggle('visible', gameState.players.length > 2);
 
         gameState.players.forEach((p, idx) => {
           const card = cardsGrid.querySelector(`.card[data-uid="${CSS.escape(p.id)}"]`);
@@ -1239,12 +1179,12 @@
           const wordBox = card.querySelector('.card-word');
           const hide = p.id === room.me.id && !p.guessed && !isFinished;
           if (hide || !p.word) {
-            wordBox.innerHTML = `<div class="card-secret">???</div><div class="card-sub">Ask Yes/No questions</div>`;
+            wordBox.innerHTML = `<div class="card-secret">???</div>`;
           } else {
             wordBox.innerHTML = `
               <div class="card-emoji">${p.word.e}</div>
               <div class="card-text">${p.word.text}</div>
-              ${p.guessed ? '<div class="card-sub">✓ Guessed</div>' : ''}
+              ${p.guessed ? '<div class="card-done">✓</div>' : ''}
             `;
           }
 
@@ -1263,9 +1203,6 @@
         else renderGame();
       }
 
-      /***********************************************************
-       * 4. EVENTS & MESSAGE HANDLER
-       ***********************************************************/
       function bindSegment(groupEl, key, isNum) {
         groupEl.addEventListener('click', (e) => {
           const btn = e.target.closest('.seg-btn');
@@ -1289,10 +1226,7 @@
         renderGuideModal();
       });
 
-      infoBtn.onclick = () => {
-        renderGuideModal();
-        infoModal.classList.add('open');
-      };
+      infoBtn.onclick = () => { renderGuideModal(); infoModal.classList.add('open'); };
       closeInfoBtn.onclick = () => infoModal.classList.remove('open');
       infoModal.onclick = (e) => { if (e.target === infoModal) infoModal.classList.remove('open'); };
 
@@ -1303,18 +1237,12 @@
 
       correctBtn.onclick = () => {
         if (isOwner()) hostMarkCorrect();
-        else {
-          const ownerId = getOwnerId();
-          if (ownerId) sendRoomMessage({ type: 'REQ_CORRECT' }, [ownerId]);
-        }
+        else { const ownerId = getOwnerId(); if (ownerId) sendRoomMessage({ type: 'REQ_CORRECT' }, [ownerId]); }
       };
 
       nextTurnBtn.onclick = () => {
         if (isOwner()) hostAdvanceTurn();
-        else {
-          const ownerId = getOwnerId();
-          if (ownerId) sendRoomMessage({ type: 'REQ_NEXT_TURN' }, [ownerId]);
-        }
+        else { const ownerId = getOwnerId(); if (ownerId) sendRoomMessage({ type: 'REQ_NEXT_TURN' }, [ownerId]); }
       };
 
       votePanel.addEventListener('click', (e) => {
@@ -1328,21 +1256,9 @@
 
       function handleRoomMessage(senderId, data) {
         if (!data || typeof data !== 'object') return;
-
-        if (data.type === 'REQ_SYNC') {
-          if (isOwner()) broadcastPersonalizedState([senderId]);
-          return;
-        }
-        if (data.type === 'SYNC_STATE' && data.state) {
-          room.hasSynced = true;
-          gameState = data.state;
-          renderAll();
-          return;
-        }
-        if (data.type === 'VOTE' && ['yes', 'no', 'maybe', 'close'].includes(data.vote)) {
-          applyVote(senderId, data.vote);
-          return;
-        }
+        if (data.type === 'REQ_SYNC') { if (isOwner()) broadcastPersonalizedState([senderId]); return; }
+        if (data.type === 'SYNC_STATE' && data.state) { room.hasSynced = true; gameState = data.state; renderAll(); return; }
+        if (data.type === 'VOTE' && ['yes', 'no', 'maybe', 'close'].includes(data.vote)) { applyVote(senderId, data.vote); return; }
         if (data.type === 'REQ_NEXT_TURN' && isOwner()) {
           const curr = getCurrentPlayer();
           if (curr && curr.id === senderId) hostAdvanceTurn();
@@ -1386,22 +1302,16 @@
                 if (self && self.role === 'OWNER') room.me.role = 'OWNER';
               }
 
-              // If active turn player left mid-game, auto-kick/advance
               if (isOwner() && gameState.phase === 'playing') {
                 const activeIds = new Set(room.participants.map((p) => p.id));
                 const curr = getCurrentPlayer();
-                if (curr && !activeIds.has(curr.id)) {
-                  hostKickPlayer(curr.id);
-                  return;
-                }
+                if (curr && !activeIds.has(curr.id)) { hostKickPlayer(curr.id); return; }
               }
 
               renderAll();
 
               if (isOwner()) {
-                const newIds = room.participants
-                  .filter((p) => p.id !== room.me.id && !prevIds.has(p.id))
-                  .map((p) => p.id);
+                const newIds = room.participants.filter((p) => p.id !== room.me.id && !prevIds.has(p.id)).map((p) => p.id);
                 if (newIds.length) broadcastPersonalizedState(newIds);
               } else if (!room.hasSynced) {
                 const ownerId = getOwnerId();
@@ -1413,10 +1323,7 @@
           case 'DISPLAY_MODE': {
             const raw = typeof payload === 'string' ? payload : (payload && payload.mode) || '';
             const mode = raw.trim().toUpperCase();
-            if (mode === 'NORMAL' || mode === 'MINIMIZED') {
-              room.displayMode = mode;
-              renderAll();
-            }
+            if (mode === 'NORMAL' || mode === 'MINIMIZED') { room.displayMode = mode; renderAll(); }
             break;
           }
           case 'READY': {
@@ -1430,9 +1337,7 @@
           case 'MESSAGE': {
             const senderId = normalizeId(msg.from);
             let data = msg.data;
-            if (typeof data === 'string') {
-              try { data = JSON.parse(data); } catch (_) { return; }
-            }
+            if (typeof data === 'string') { try { data = JSON.parse(data); } catch (_) { return; } }
             if (senderId && data) handleRoomMessage(senderId, data);
             break;
           }
@@ -1441,9 +1346,7 @@
 
       window.addEventListener('message', onParentMessage);
       renderAll();
-      if (isEmbedded) {
-        postToParent({ cmd: 'READY' });
-      }
+      if (isEmbedded) postToParent({ cmd: 'READY' });
     })();
   </script>
 </body>
