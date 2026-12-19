@@ -36,11 +36,12 @@
     body {
       display: flex;
       flex-direction: column;
-      padding: 10px;
+      padding: 10px 10px 56px;
     }
 
     /* Minimized Bar */
-    body[data-display-mode="MINIMIZED"] .app { display: none; }
+    body[data-display-mode="MINIMIZED"] .app,
+    body[data-display-mode="MINIMIZED"] .bottom-bar { display: none !important; }
     .min-bar {
       display: none;
       width: 100%;
@@ -57,7 +58,7 @@
 
     .app {
       width: 100%;
-      max-width: 720px;
+      max-width: 760px;
       margin: auto;
       display: flex;
       flex-direction: column;
@@ -67,7 +68,7 @@
     /* Lobby */
     .lobby {
       width: 100%;
-      max-width: 380px;
+      max-width: 400px;
       margin: auto;
       background: var(--panel);
       border: 1px solid var(--border);
@@ -75,11 +76,11 @@
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
       box-shadow: 0 12px 32px rgba(0,0,0,0.4);
     }
     .lobby h2 { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .lobby p { font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .lobby p { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
 
     .field-label {
       font-size: 11px;
@@ -90,13 +91,10 @@
       margin-bottom: 6px;
     }
 
-    .seg {
-      display: grid;
-      gap: 6px;
-    }
+    .seg { display: grid; gap: 6px; }
     .seg.cols-5 { grid-template-columns: repeat(5, 1fr); }
     .seg.cols-3 { grid-template-columns: repeat(3, 1fr); }
-    .seg.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .seg.cols-7 { grid-template-columns: repeat(7, 1fr); }
 
     .seg-btn {
       background: var(--panel-light);
@@ -111,7 +109,7 @@
     }
     .seg-btn:hover { background: #323744; }
     .seg-btn.active {
-      background: rgba(59, 130, 246, 0.2);
+      background: rgba(59, 130, 246, 0.22);
       border-color: var(--accent);
       color: #93c5fd;
     }
@@ -134,35 +132,31 @@
     .btn-sm {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 12.5px;
+      padding: 6px 10px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       background: var(--panel-light);
       color: var(--text);
       transition: all 0.15s;
+      white-space: nowrap;
     }
     .btn-sm:hover { background: #353b4a; }
     .btn-sm.green { background: rgba(34, 197, 94, 0.18); border-color: var(--green); color: #86efac; }
     .btn-sm.green:hover { background: rgba(34, 197, 94, 0.3); }
+    .btn-sm.red { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.6); color: #fca5a5; }
+    .btn-sm.red:hover { background: rgba(239, 68, 68, 0.28); }
 
-    .credit {
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      opacity: 0.65;
-    }
-
-    /* Game Top Bar */
+    /* Top Bar (Clean & Responsive) */
     .turn-banner {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .turn-left {
@@ -172,17 +166,17 @@
       min-width: 0;
     }
     .turn-pill {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.2);
+      background: rgba(59, 130, 246, 0.22);
       color: #93c5fd;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       flex-shrink: 0;
     }
-    .turn-pill.done { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .turn-pill.done { background: rgba(34, 197, 94, 0.22); color: #86efac; }
 
     .turn-actions {
       display: flex;
@@ -191,7 +185,7 @@
       flex-wrap: wrap;
     }
 
-    /* Free4Talk identity */
+    /* Identity */
     .user-id {
       display: inline-flex;
       align-items: center;
@@ -199,79 +193,105 @@
       min-width: 0;
     }
     .f4t-avatar {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border: none;
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
       pointer-events: none;
     }
-    .f4t-avatar.mini {
-      width: 18px;
-      height: 18px;
-    }
+    .f4t-avatar.mini { width: 18px; height: 18px; }
     .f4t-name {
-      width: 115px;
+      width: 108px;
       height: 20px;
       border: none;
       overflow: hidden;
       pointer-events: none;
     }
 
-    /* Cards Grid */
+    /* Cards Grid (Desktop) */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
       gap: 10px;
     }
 
     .card {
+      position: relative;
       background: var(--panel);
       border: 2px solid var(--border);
       border-radius: 12px;
-      padding: 11px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      transition: border-color 0.2s, transform 0.15s;
+      gap: 8px;
+      transition: border-color 0.2s;
     }
     .card.is-turn {
       border-color: var(--accent);
-      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.35);
     }
     .card.is-guessed {
       border-color: rgba(34, 197, 94, 0.55);
       background: rgba(34, 197, 94, 0.06);
     }
 
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .kick-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .kick-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
     .card-word {
       background: var(--panel-light);
       border-radius: 9px;
-      padding: 12px 8px;
+      padding: 10px 8px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      min-height: 74px;
+      min-height: 70px;
     }
     .card-emoji { font-size: 28px; line-height: 1.1; }
-    .card-text { font-size: 14.5px; font-weight: 700; word-break: break-word; }
-    .card-secret {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      color: var(--muted);
-    }
-    .card-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .card-text { font-size: 14px; font-weight: 700; word-break: break-word; }
+    .card-secret { font-size: 21px; font-weight: 800; letter-spacing: 3px; color: var(--muted); }
+    .card-sub { font-size: 11px; color: var(--muted); }
     .card.is-guessed .card-sub { color: #86efac; font-weight: 600; }
 
-    /* Answer Voting Bar */
+    .scroll-hint {
+      display: none;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.8;
+    }
+
+    /* Voting Panel */
     .vote-panel {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -280,6 +300,24 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+    .vote-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .muted-banner {
+      font-size: 12px;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      text-align: center;
+      font-weight: 600;
     }
     .vote-grid {
       display: grid;
@@ -300,33 +338,37 @@
       transition: all 0.15s;
     }
     .vote-btn:hover:not(:disabled) { transform: translateY(-1px); background: #313644; }
-    .vote-btn:disabled { cursor: default; opacity: 0.9; }
+    .vote-btn:disabled { cursor: default; opacity: 0.7; }
 
     .vote-btn.yes.selected { border-color: var(--green); background: rgba(34, 197, 94, 0.16); }
     .vote-btn.no.selected { border-color: var(--red); background: rgba(239, 68, 68, 0.16); }
     .vote-btn.maybe.selected { border-color: var(--amber); background: rgba(245, 158, 11, 0.16); }
     .vote-btn.close.selected { border-color: var(--purple); background: rgba(168, 85, 247, 0.16); }
 
-    .vote-top {
+    .vote-top { display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; }
+    .vote-count { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,0.1); }
+    .vote-avatars { display: flex; align-items: center; justify-content: center; gap: 3px; min-height: 18px; flex-wrap: wrap; }
+
+    /* Moderation Drawer (Mute / Unmute Voters) */
+    .mod-box {
+      background: #17191f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .mod-title { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .mod-list { display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; }
+    .mod-row {
       display: flex;
       align-items: center;
-      gap: 5px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .vote-count {
-      font-size: 11.5px;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.1);
-    }
-    .vote-avatars {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      min-height: 18px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      background: var(--panel);
+      padding: 6px 8px;
+      border-radius: 8px;
+      gap: 8px;
     }
 
     /* Question Hints */
@@ -334,7 +376,7 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -343,21 +385,156 @@
       font-size: 12px;
       color: #cbd5e1;
       background: var(--panel-light);
-      padding: 5px 9px;
+      padding: 4px 9px;
       border-radius: 999px;
     }
 
+    /* Fixed Bottom Bar with Prominent Info (i) Button */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 8px 12px;
+      background: linear-gradient(to top, var(--bg) 70%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      pointer-events: none;
+      z-index: 30;
+    }
+    .info-fab {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--panel);
+      border: 1.5px solid var(--accent);
+      color: var(--text);
+      padding: 6px 14px 6px 8px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .info-fab:hover { background: var(--panel-light); transform: translateY(-1px); }
+    .info-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      font-style: italic;
+      font-family: Georgia, serif;
+    }
+    .credit-inline {
+      pointer-events: auto;
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.7;
+    }
+
+    /* Info Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-head h3 { font-size: 15.5px; font-weight: 700; }
+    .modal-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-light);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #d7dce5;
+    }
+    .guide-list strong { color: #ffffff; }
+
     .hidden { display: none !important; }
 
-    @media (max-width: 520px) {
-      body { padding: 8px; }
-      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    /* Mobile & Small Screen: Horizontal Side-Scroll for Player Cards + Compact Top Bar */
+    @media (max-width: 640px) {
+      body { padding: 8px 8px 54px; }
+
+      .turn-banner {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+      .turn-left { width: 100%; justify-content: flex-start; }
+      .turn-actions { width: 100%; justify-content: space-between; }
+      .turn-actions .btn-sm { flex: 1; text-align: center; padding: 6px 6px; font-size: 11.5px; }
+
+      /* Yon tarafga silliq skroll */
+      .cards-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 9px;
+        padding-bottom: 6px;
+      }
+      .cards-grid::-webkit-scrollbar { height: 5px; }
+      .cards-grid::-webkit-scrollbar-track { background: var(--panel); border-radius: 99px; }
+      .cards-grid::-webkit-scrollbar-thumb { background: #454b5c; border-radius: 99px; }
+
+      .card {
+        flex: 0 0 162px;
+        scroll-snap-align: start;
+        padding: 9px;
+      }
+      .f4t-name { width: 88px; }
+      .scroll-hint.visible { display: block; }
+
       .vote-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-      .f4t-name { width: 92px; }
-      .card { padding: 9px; gap: 7px; }
-      .card-word { min-height: 64px; padding: 8px 6px; }
-      .card-emoji { font-size: 24px; }
-      .card-text { font-size: 13.5px; }
+      .vote-btn { padding: 7px 5px; }
     }
   </style>
 </head>
@@ -376,17 +553,11 @@
       <div id="hostSetup" class="hidden" style="display:flex; flex-direction:column; gap:13px;">
         <div>
           <div class="field-label">Language</div>
-          <div id="langGroup" class="seg cols-5">
-            <button type="button" class="seg-btn active" data-val="en">EN</button>
-            <button type="button" class="seg-btn" data-val="ru">RU</button>
-            <button type="button" class="seg-btn" data-val="uz">UZ</button>
-            <button type="button" class="seg-btn" data-val="tr">TR</button>
-            <button type="button" class="seg-btn" data-val="es">ES</button>
-          </div>
+          <div id="langGroup" class="seg cols-5"></div>
         </div>
 
         <div>
-          <div class="field-label">Animals Level</div>
+          <div class="field-label">Difficulty (Animals &amp; Birds)</div>
           <div id="levelGroup" class="seg cols-3">
             <button type="button" class="seg-btn active" data-val="easy">Easy</button>
             <button type="button" class="seg-btn" data-val="medium">Medium</button>
@@ -395,22 +566,25 @@
         </div>
 
         <div>
-          <div class="field-label">Mode</div>
-          <div id="modeGroup" class="seg cols-2">
-            <button type="button" class="seg-btn active" data-val="everyone">Everyone</button>
-            <button type="button" class="seg-btn" data-val="one">1 Player</button>
+          <div class="field-label">Max Players (Others Spectate &amp; Vote)</div>
+          <div id="maxPlayersGroup" class="seg cols-7">
+            <button type="button" class="seg-btn" data-val="2">2</button>
+            <button type="button" class="seg-btn" data-val="3">3</button>
+            <button type="button" class="seg-btn" data-val="4">4</button>
+            <button type="button" class="seg-btn" data-val="5">5</button>
+            <button type="button" class="seg-btn" data-val="6">6</button>
+            <button type="button" class="seg-btn" data-val="7">7</button>
+            <button type="button" class="seg-btn active" data-val="8">8</button>
           </div>
         </div>
 
         <button id="startBtn" type="button" class="btn-primary">Start Game</button>
       </div>
-
-      <div class="credit">by Carrollton</div>
     </div>
 
     <!-- 2. Game View -->
-    <div id="gameView" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
-      <!-- Top Turn Banner -->
+    <div id="gameView" class="hidden" style="display:flex; flex-direction:column; gap:9px;">
+      <!-- Top Turn Bar -->
       <div class="turn-banner">
         <div class="turn-left">
           <span id="turnPill" class="turn-pill">Turn</span>
@@ -419,19 +593,27 @@
         <div class="turn-actions">
           <button id="hintsBtn" type="button" class="btn-sm">💡 Hints</button>
           <button id="correctBtn" type="button" class="btn-sm green hidden">✓ Correct</button>
-          <button id="nextTurnBtn" type="button" class="btn-sm hidden">Next Turn</button>
-          <button id="newRoundBtn" type="button" class="btn-sm hidden">New Game</button>
+          <button id="nextTurnBtn" type="button" class="btn-sm hidden">Next</button>
+          <button id="newRoundBtn" type="button" class="btn-sm hidden">New</button>
         </div>
       </div>
 
       <!-- Optional Question Hints -->
       <div id="hintsBox" class="hints-box hidden"></div>
 
-      <!-- Players Cards Grid -->
+      <!-- Players Cards (Grid on desktop, horizontal scroll on mobile) -->
       <div id="cardsGrid" class="cards-grid"></div>
+      <div id="scrollHint" class="scroll-hint">← Swipe sideways to see all players →</div>
 
-      <!-- Live Answer Voting Bar -->
+      <!-- Live Voting Bar -->
       <div id="votePanel" class="vote-panel">
+        <div class="vote-head">
+          <span id="voteRoleLabel">Answer the question:</span>
+          <button id="modVotersBtn" type="button" class="btn-sm hidden">🚫 Voters</button>
+        </div>
+
+        <div id="mutedNotice" class="muted-banner hidden">Your voting has been disabled by the Host.</div>
+
         <div class="vote-grid">
           <button type="button" class="vote-btn yes" data-vote="yes">
             <div class="vote-top"><span>✅ Yes</span><span class="vote-count" id="cnt-yes">0</span></div>
@@ -450,13 +632,48 @@
             <div class="vote-avatars" id="av-close"></div>
           </button>
         </div>
+
+        <!-- Host Voter Moderation Panel -->
+        <div id="modBox" class="mod-box hidden">
+          <div class="mod-title">Mute or unmute voters (stops fake/troll votes):</div>
+          <div id="modList" class="mod-list"></div>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- Fixed Bottom Info Bar -->
+  <div class="bottom-bar">
+    <button id="infoBtn" type="button" class="info-fab" aria-label="How to Play">
+      <span class="info-circle">i</span>
+      <span>How to Play</span>
+    </button>
+    <span class="credit-inline">by Carrollton</span>
+  </div>
+
+  <!-- Multi-language Info Modal -->
+  <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="guideTitle">How to Play</h3>
+        <button id="closeInfoBtn" type="button" class="modal-close">✕</button>
+      </div>
+      <div id="guideLangGroup" class="seg cols-5"></div>
+      <ol id="guideSteps" class="guide-list"></ol>
+      <div style="text-align:center;font-size:11px;color:var(--muted);opacity:0.7;">by Carrollton</div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
   <script>
     (function () {
       'use strict';
+
+      const DATA = window.WHO_AM_I_DATA;
+      if (!DATA) {
+        document.getElementById('lobbyDesc').textContent = 'Error: data.js not found.';
+        return;
+      }
 
       const PARENT_ORIGIN = 'https://www.free4talk.com';
       const CLIENT_URL = 'https://www.free4talk.com/external-app-client.html';
@@ -464,99 +681,6 @@
       const OWNER_ROLES = new Set(['OWNER', 'HOST', 'CREATOR', 'ROOM_OWNER']);
       const isEmbedded = window.parent && window.parent !== window;
 
-      /***********************************************************
-       * 1. ANIMALS WORD BANK (70 animals × 5 languages)
-       ***********************************************************/
-      const ANIMALS = {
-        easy: [
-          { e: '🦁', en: 'Lion', ru: 'Лев', uz: 'Sher', tr: 'Aslan', es: 'León' },
-          { e: '🐶', en: 'Dog', ru: 'Собака', uz: 'It', tr: 'Köpek', es: 'Perro' },
-          { e: '🐱', en: 'Cat', ru: 'Кошка', uz: 'Mushuk', tr: 'Kedi', es: 'Gato' },
-          { e: '🐘', en: 'Elephant', ru: 'Слон', uz: 'Fil', tr: 'Fil', es: 'Elefante' },
-          { e: '🐒', en: 'Monkey', ru: 'Обезьяна', uz: 'Maymun', tr: 'Maymun', es: 'Mono' },
-          { e: '🐟', en: 'Fish', ru: 'Рыба', uz: 'Baliq', tr: 'Balık', es: 'Pez' },
-          { e: '🐴', en: 'Horse', ru: 'Лошадь', uz: 'Ot', tr: 'At', es: 'Caballo' },
-          { e: '🐄', en: 'Cow', ru: 'Корова', uz: 'Sigir', tr: 'İnek', es: 'Vaca' },
-          { e: '🐻', en: 'Bear', ru: 'Медведь', uz: 'Ayiq', tr: 'Ayı', es: 'Oso' },
-          { e: '🐰', en: 'Rabbit', ru: 'Кролик', uz: 'Quyon', tr: 'Tavşan', es: 'Conejo' },
-          { e: '🐯', en: 'Tiger', ru: 'Тигр', uz: 'Yo\'lbars', tr: 'Kaplan', es: 'Tigre' },
-          { e: '🐸', en: 'Frog', ru: 'Лягушка', uz: 'Qurbaqa', tr: 'Kurbağa', es: 'Rana' },
-          { e: '🦆', en: 'Duck', ru: 'Утка', uz: 'O\'rdak', tr: 'Ördek', es: 'Pato' },
-          { e: '🐔', en: 'Chicken', ru: 'Курица', uz: 'Tovuq', tr: 'Tavuk', es: 'Pollo' },
-          { e: '🐍', en: 'Snake', ru: 'Змея', uz: 'Ilon', tr: 'Yılan', es: 'Serpiente' },
-          { e: '🐭', en: 'Mouse', ru: 'Мышь', uz: 'Sichqon', tr: 'Fare', es: 'Ratón' },
-          { e: '🐷', en: 'Pig', ru: 'Свинья', uz: 'Cho\'chqa', tr: 'Domuz', es: 'Cerdo' },
-          { e: '🐑', en: 'Sheep', ru: 'Овца', uz: 'Qo\'y', tr: 'Koyun', es: 'Oveja' },
-          { e: '🐺', en: 'Wolf', ru: 'Волк', uz: 'Bo\'ri', tr: 'Kurt', es: 'Lobo' },
-          { e: '🦊', en: 'Fox', ru: 'Лиса', uz: 'Tulki', tr: 'Tilki', es: 'Zorro' },
-          { e: '🦋', en: 'Butterfly', ru: 'Бабочка', uz: 'Kapalak', tr: 'Kelebek', es: 'Mariposa' },
-          { e: '🐝', en: 'Bee', ru: 'Пчела', uz: 'Asalari', tr: 'Arı', es: 'Abeja' },
-          { e: '🐢', en: 'Turtle', ru: 'Черепаха', uz: 'Toshbaqa', tr: 'Kaplumbağa', es: 'Tortuga' },
-          { e: '🐼', en: 'Panda', ru: 'Панда', uz: 'Panda', tr: 'Panda', es: 'Panda' },
-          { e: '🐪', en: 'Camel', ru: 'Верблюд', uz: 'Tuya', tr: 'Deve', es: 'Camello' }
-        ],
-        medium: [
-          { e: '🐧', en: 'Penguin', ru: 'Пингвин', uz: 'Pingvin', tr: 'Penguen', es: 'Pingüino' },
-          { e: '🦒', en: 'Giraffe', ru: 'Жираф', uz: 'Jirafa', tr: 'Zürafa', es: 'Jirafa' },
-          { e: '🐬', en: 'Dolphin', ru: 'Дельфин', uz: 'Delfin', tr: 'Yunus', es: 'Delfín' },
-          { e: '🦈', en: 'Shark', ru: 'Акула', uz: 'Akula', tr: 'Köpekbalığı', es: 'Tiburón' },
-          { e: '🦘', en: 'Kangaroo', ru: 'Кенгуру', uz: 'Kenguru', tr: 'Kanguru', es: 'Canguro' },
-          { e: '🦉', en: 'Owl', ru: 'Сова', uz: 'Boyo\'g\'li', tr: 'Baykuş', es: 'Búho' },
-          { e: '🐙', en: 'Octopus', ru: 'Осьминог', uz: 'Sakkizoyoq', tr: 'Ahtapot', es: 'Pulpo' },
-          { e: '🦓', en: 'Zebra', ru: 'Зебра', uz: 'Zebra', tr: 'Zebra', es: 'Cebra' },
-          { e: '🐊', en: 'Crocodile', ru: 'Крокодил', uz: 'Timsoh', tr: 'Timsah', es: 'Cocodrilo' },
-          { e: '🦅', en: 'Eagle', ru: 'Орёл', uz: 'Burgut', tr: 'Kartal', es: 'Águila' },
-          { e: '🐋', en: 'Whale', ru: 'Кит', uz: 'Kit', tr: 'Balina', es: 'Ballena' },
-          { e: '🦍', en: 'Gorilla', ru: 'Горилла', uz: 'Gorilla', tr: 'Goril', es: 'Gorila' },
-          { e: '🐨', en: 'Koala', ru: 'Коала', uz: 'Koala', tr: 'Koala', es: 'Koala' },
-          { e: '🦜', en: 'Parrot', ru: 'Попугай', uz: 'To\'tiqush', tr: 'Papağan', es: 'Loro' },
-          { e: '🦌', en: 'Deer', ru: 'Олень', uz: 'Kiyik', tr: 'Geyik', es: 'Ciervo' },
-          { e: '🐿️', en: 'Squirrel', ru: 'Белка', uz: 'Olmaxon', tr: 'Sincap', es: 'Ardilla' },
-          { e: '🦇', en: 'Bat', ru: 'Летучая мышь', uz: 'Ko\'rshapalak', tr: 'Yarasa', es: 'Murciélago' },
-          { e: '🦀', en: 'Crab', ru: 'Краб', uz: 'Qisqichbaqa', tr: 'Yengeç', es: 'Cangrejo' },
-          { e: '🕷️', en: 'Spider', ru: 'Паук', uz: 'O\'rgimchak', tr: 'Örümcek', es: 'Araña' },
-          { e: '🦭', en: 'Seal', ru: 'Тюлень', uz: 'Tyulen', tr: 'Fok', es: 'Foca' },
-          { e: '🦩', en: 'Flamingo', ru: 'Фламинго', uz: 'Flamingo', tr: 'Flamingo', es: 'Flamenco' },
-          { e: '🦛', en: 'Hippo', ru: 'Бегемот', uz: 'Begemot', tr: 'Su Aygırı', es: 'Hipopótamo' },
-          { e: '🦏', en: 'Rhino', ru: 'Носорог', uz: 'Karkidon', tr: 'Gergedan', es: 'Rinoceronte' },
-          { e: '🐆', en: 'Cheetah', ru: 'Гепард', uz: 'Gepard', tr: 'Çita', es: 'Guepardo' },
-          { e: '🦢', en: 'Swan', ru: 'Лебедь', uz: 'Oqqush', tr: 'Kuğu', es: 'Cisne' }
-        ],
-        hard: [
-          { e: '🦎', en: 'Chameleon', ru: 'Хамелеон', uz: 'Buqalamun', tr: 'Bukalemun', es: 'Camaleón' },
-          { e: '🦔', en: 'Hedgehog', ru: 'Ёж', uz: 'Tipratikan', tr: 'Kirpi', es: 'Erizo' },
-          { e: '🦚', en: 'Peacock', ru: 'Павлин', uz: 'Tovus', tr: 'Tavus Kuşu', es: 'Pavo Real' },
-          { e: '🦂', en: 'Scorpion', ru: 'Скорпион', uz: 'Chayon', tr: 'Akrep', es: 'Escorpión' },
-          { e: '🪼', en: 'Jellyfish', ru: 'Медуза', uz: 'Meduza', tr: 'Denizanası', es: 'Medusa' },
-          { e: '🦥', en: 'Sloth', ru: 'Ленивец', uz: 'Yalqov', tr: 'Tembel Hayvan', es: 'Perezoso' },
-          { e: '🦫', en: 'Beaver', ru: 'Бобр', uz: 'Qunduz', tr: 'Kunduz', es: 'Castor' },
-          { e: '🦝', en: 'Raccoon', ru: 'Енот', uz: 'Yenot', tr: 'Rakun', es: 'Mapache' },
-          { e: '🦦', en: 'Otter', ru: 'Выдра', uz: 'Suvsar', tr: 'Su Samuru', es: 'Nutria' },
-          { e: '🦨', en: 'Skunk', ru: 'Скунс', uz: 'Skuns', tr: 'Kokarca', es: 'Mofeta' },
-          { e: '🦡', en: 'Badger', ru: 'Барсук', uz: 'Bo\'rsiq', tr: 'Porsuk', es: 'Tejón' },
-          { e: '🦞', en: 'Lobster', ru: 'Лобстер', uz: 'Omar', tr: 'Istakoz', es: 'Langosta' },
-          { e: '🦗', en: 'Cricket', ru: 'Сверчок', uz: 'Chirildoq', tr: 'Cırcır Böceği', es: 'Grillo' },
-          { e: '🪲', en: 'Beetle', ru: 'Жук', uz: 'Qo\'ng\'iz', tr: 'Böcek', es: 'Escarabajo' },
-          { e: '🦬', en: 'Bison', ru: 'Бизон', uz: 'Bizon', tr: 'Bizon', es: 'Bisonte' },
-          { e: '🦙', en: 'Llama', ru: 'Лама', uz: 'Lama', tr: 'Lama', es: 'Llama' },
-          { e: '🦤', en: 'Ostrich', ru: 'Страус', uz: 'Tuyaqush', tr: 'Devekuşu', es: 'Avestruz' },
-          { e: '🐡', en: 'Pufferfish', ru: 'Рыба-фугу', uz: 'Fugu balig\'i', tr: 'Balon Balığı', es: 'Pez Globo' },
-          { e: '🦈', en: 'Orca', ru: 'Косатка', uz: 'Kosatka', tr: 'Katil Balina', es: 'Orca' },
-          { e: '🦅', en: 'Falcon', ru: 'Сокол', uz: 'Lochin', tr: 'Şahin', es: 'Halcón' }
-        ]
-      };
-
-      const HINTS = {
-        en: ['Do I live in water?', 'Can I fly?', 'Am I bigger than a dog?', 'Do I eat meat?', 'Am I dangerous?', 'Do I have 4 legs?', 'Can I be a pet?', 'Do I live in Africa?'],
-        ru: ['Я живу в воде?', 'Я умею летать?', 'Я больше собаки?', 'Я ем мясо?', 'Я опасный?', 'У меня 4 лапы?', 'Я домашнее животное?', 'Я живу в Африке?'],
-        uz: ['Suvda yashaymanmi?', 'Ucha olamanmi?', 'Itdan kattamanmi?', 'Go\'sht yeymanmi?', 'Xavflimanmi?', '4 ta oyog\'im bormi?', 'Uyda boqsa bo\'ladimi?', 'Afrikada yashaymanmi?'],
-        tr: ['Suda mı yaşarım?', 'Uçabilir miyim?', 'Köpekten büyük müyüm?', 'Et yer miyim?', 'Tehlikeli miyim?', '4 bacağım var mı?', 'Evcil hayvan mıyım?', 'Afrika\'da mı yaşarım?'],
-        es: ['¿Vivo en el agua?', '¿Puedo volar?', '¿Soy más grande que un perro?', '¿Como carne?', '¿Soy peligroso?', '¿Tengo 4 patas?', '¿Puedo ser mascota?', '¿Vivo en África?']
-      };
-
-      /***********************************************************
-       * 2. STATE & PROTOCOL
-       ***********************************************************/
       const room = {
         me: { id: null, role: 'GUEST' },
         participants: [],
@@ -564,21 +688,22 @@
         hasSynced: false
       };
 
-      let setup = { lang: 'en', level: 'easy', mode: 'everyone' };
+      let setup = { lang: 'en', level: 'easy', maxPlayers: 8 };
+      let guideLang = 'en';
       let showHints = false;
+      let showModBox = false;
 
-      // Host authoritative secret map (never sent to the owner of that card)
-      let hostSecrets = {}; // { userId: { e, text } }
+      // Host authoritative secret map (Anti-Cheat)
+      let hostSecrets = {};
 
-      // Public/filtered view state
       let gameState = {
         phase: 'lobby', // 'lobby' | 'playing' | 'finished'
         lang: 'en',
         level: 'easy',
-        mode: 'everyone',
         players: [],    // [{ id, word: {e, text} | null, guessed: bool }]
         turnIndex: 0,
-        votes: {}       // { voterId: 'yes' | 'no' | 'maybe' | 'close' }
+        votes: {},      // { voterId: 'yes' | 'no' | 'maybe' | 'close' }
+        mutedVoters: [] // [userId, ...]
       };
 
       let lastTurnRenderId = null;
@@ -589,6 +714,7 @@
       const lobbyView = document.getElementById('lobbyView');
       const lobbyDesc = document.getElementById('lobbyDesc');
       const hostSetup = document.getElementById('hostSetup');
+      const langGroup = document.getElementById('langGroup');
       const startBtn = document.getElementById('startBtn');
       const gameView = document.getElementById('gameView');
       const turnPill = document.getElementById('turnPill');
@@ -599,8 +725,23 @@
       const nextTurnBtn = document.getElementById('nextTurnBtn');
       const newRoundBtn = document.getElementById('newRoundBtn');
       const cardsGrid = document.getElementById('cardsGrid');
+      const scrollHint = document.getElementById('scrollHint');
       const votePanel = document.getElementById('votePanel');
+      const voteRoleLabel = document.getElementById('voteRoleLabel');
+      const mutedNotice = document.getElementById('mutedNotice');
+      const modVotersBtn = document.getElementById('modVotersBtn');
+      const modBox = document.getElementById('modBox');
+      const modList = document.getElementById('modList');
+      const infoBtn = document.getElementById('infoBtn');
+      const infoModal = document.getElementById('infoModal');
+      const closeInfoBtn = document.getElementById('closeInfoBtn');
+      const guideLangGroup = document.getElementById('guideLangGroup');
+      const guideTitle = document.getElementById('guideTitle');
+      const guideSteps = document.getElementById('guideSteps');
 
+      /***********************************************************
+       * 1. HELPERS & FREE4TALK PROTOCOL
+       ***********************************************************/
       function normalizeId(raw) {
         if (typeof raw === 'string' && raw.trim()) return raw.trim();
         if (typeof raw === 'number' && Number.isFinite(raw)) return String(raw);
@@ -643,23 +784,18 @@
         });
       }
 
-      // Build filtered state for a specific viewer (Anti-Cheat: never sends viewer's own unguessed word)
       function buildStateForViewer(viewerId) {
         return {
           phase: gameState.phase,
           lang: gameState.lang,
           level: gameState.level,
-          mode: gameState.mode,
           turnIndex: gameState.turnIndex,
           votes: gameState.votes,
+          mutedVoters: gameState.mutedVoters,
           players: gameState.players.map((p) => {
             const secret = hostSecrets[p.id] || p.word;
             const hide = p.id === viewerId && !p.guessed && gameState.phase === 'playing';
-            return {
-              id: p.id,
-              guessed: p.guessed,
-              word: hide ? null : secret
-            };
+            return { id: p.id, guessed: p.guessed, word: hide ? null : secret };
           })
         };
       }
@@ -673,14 +809,13 @@
         });
       }
 
-      // Free4Talk Avatar + Name helper
       function createIdentity(userId, nameWidth) {
         const wrap = document.createElement('div');
         wrap.className = 'user-id';
 
         const av = document.createElement('iframe');
         av.className = 'f4t-avatar';
-        av.src = CLIENT_URL + '?type=avatar&id=' + encodeURIComponent(userId) + '&width=26px&height=26px';
+        av.src = CLIENT_URL + '?type=avatar&id=' + encodeURIComponent(userId) + '&width=24px&height=24px';
         av.setAttribute('sandbox', 'allow-scripts allow-same-origin');
         av.setAttribute('allowtransparency', 'true');
         av.setAttribute('scrolling', 'no');
@@ -688,11 +823,11 @@
 
         const nm = document.createElement('iframe');
         nm.className = 'f4t-name';
-        nm.style.width = (nameWidth || 115) + 'px';
+        nm.style.width = (nameWidth || 105) + 'px';
         nm.src = CLIENT_URL +
           '?type=name&id=' + encodeURIComponent(userId) +
           '&fontFamily=' + encodeURIComponent(CLIENT_FONT) +
-          '&fontSize=13px&fontWeight=600&lineHeight=20px&width=' + (nameWidth || 115) + 'px' +
+          '&fontSize=12.5px&fontWeight=600&lineHeight=20px&width=' + (nameWidth || 105) + 'px' +
           '&color=%23eef0f4&whiteSpace=nowrap&overflow=hidden&textOverflow=ellipsis';
         nm.setAttribute('sandbox', 'allow-scripts allow-same-origin');
         nm.setAttribute('allowtransparency', 'true');
@@ -716,7 +851,7 @@
       }
 
       /***********************************************************
-       * 3. GAME LOGIC (HOST AUTHORITATIVE)
+       * 2. GAME LOGIC & MODERATION (HOST AUTHORITATIVE)
        ***********************************************************/
       function shuffle(arr) {
         const copy = arr.slice();
@@ -729,15 +864,33 @@
         return copy;
       }
 
+      function getCurrentPlayer() {
+        if (!gameState.players.length) return null;
+        return gameState.players[gameState.turnIndex] || null;
+      }
+
+      function findNextUnguessedIndex(fromIdx) {
+        const len = gameState.players.length;
+        if (!len) return -1;
+        for (let step = 1; step <= len; step++) {
+          const idx = (fromIdx + step) % len;
+          if (!gameState.players[idx].guessed) return idx;
+        }
+        return -1;
+      }
+
       function startGame() {
         if (!isOwner() || room.participants.length < 2) return;
 
-        const pool = shuffle(ANIMALS[setup.level] || ANIMALS.easy);
-        const list = shuffle(room.participants.map((p) => p.id));
-        const activeList = setup.mode === 'one' ? [list[0]] : list;
+        const maxCount = Math.min(8, Math.max(2, setup.maxPlayers));
+        const otherIds = shuffle(room.participants.filter((p) => p.id !== room.me.id).map((p) => p.id));
+        // Host + random room participants up to maxCount; rest become spectators
+        const selectedIds = shuffle([room.me.id].concat(otherIds.slice(0, maxCount - 1)));
 
+        const pool = shuffle(DATA.ANIMALS[setup.level] || DATA.ANIMALS.easy);
         hostSecrets = {};
-        const players = activeList.map((uid, idx) => {
+
+        const players = selectedIds.map((uid, idx) => {
           const item = pool[idx % pool.length];
           const word = { e: item.e, text: item[setup.lang] || item.en };
           hostSecrets[uid] = word;
@@ -748,39 +901,22 @@
           phase: 'playing',
           lang: setup.lang,
           level: setup.level,
-          mode: setup.mode,
           players: players,
           turnIndex: 0,
-          votes: {}
+          votes: {},
+          mutedVoters: []
         };
-
+        showModBox = false;
         broadcastPersonalizedState();
         renderAll();
-      }
-
-      function getCurrentPlayer() {
-        if (!gameState.players.length) return null;
-        return gameState.players[gameState.turnIndex] || null;
-      }
-
-      function findNextUnguessedIndex(fromIdx) {
-        const len = gameState.players.length;
-        for (let step = 1; step <= len; step++) {
-          const idx = (fromIdx + step) % len;
-          if (!gameState.players[idx].guessed) return idx;
-        }
-        return -1;
       }
 
       function hostAdvanceTurn() {
         if (!isOwner() || gameState.phase !== 'playing') return;
         const nextIdx = findNextUnguessedIndex(gameState.turnIndex);
         gameState.votes = {};
-        if (nextIdx === -1) {
-          gameState.phase = 'finished';
-        } else {
-          gameState.turnIndex = nextIdx;
-        }
+        if (nextIdx === -1) gameState.phase = 'finished';
+        else gameState.turnIndex = nextIdx;
         broadcastPersonalizedState();
         renderAll();
       }
@@ -795,26 +931,73 @@
         gameState.votes = {};
 
         const nextIdx = findNextUnguessedIndex(gameState.turnIndex);
-        if (nextIdx === -1) {
-          gameState.phase = 'finished';
-        } else {
-          gameState.turnIndex = nextIdx;
-        }
+        if (nextIdx === -1) gameState.phase = 'finished';
+        else gameState.turnIndex = nextIdx;
+
         broadcastPersonalizedState();
         renderAll();
+      }
+
+      // Kick active player -> becomes spectator (can watch & vote)
+      function hostKickPlayer(targetId) {
+        if (!isOwner() || gameState.phase !== 'playing') return;
+        const idx = gameState.players.findIndex((p) => p.id === targetId);
+        if (idx === -1) return;
+
+        const wasCurrentTurn = idx === gameState.turnIndex;
+        gameState.players.splice(idx, 1);
+        delete hostSecrets[targetId];
+
+        if (!gameState.players.length || gameState.players.every((p) => p.guessed)) {
+          gameState.phase = 'finished';
+          gameState.turnIndex = 0;
+          gameState.votes = {};
+        } else {
+          if (idx < gameState.turnIndex) {
+            gameState.turnIndex -= 1;
+          } else if (wasCurrentTurn) {
+            gameState.votes = {};
+            if (gameState.turnIndex >= gameState.players.length) gameState.turnIndex = 0;
+            if (gameState.players[gameState.turnIndex].guessed) {
+              const nextIdx = findNextUnguessedIndex(gameState.turnIndex);
+              if (nextIdx === -1) gameState.phase = 'finished';
+              else gameState.turnIndex = nextIdx;
+            }
+          }
+        }
+
+        broadcastPersonalizedState();
+        renderAll();
+      }
+
+      // Mute / Unmute troll voter (cannot vote)
+      function hostToggleMuteVoter(targetId) {
+        if (!isOwner() || !targetId || targetId === room.me.id) return;
+        const list = gameState.mutedVoters || [];
+        const exists = list.includes(targetId);
+        if (exists) {
+          gameState.mutedVoters = list.filter((id) => id !== targetId);
+        } else {
+          gameState.mutedVoters = list.concat([targetId]);
+          delete gameState.votes[targetId];
+        }
+        broadcastPersonalizedState();
+        renderVotes();
+        renderModList();
       }
 
       function hostResetToLobby() {
         if (!isOwner()) return;
         hostSecrets = {};
+        showModBox = false;
         gameState = {
           phase: 'lobby',
           lang: setup.lang,
           level: setup.level,
-          mode: setup.mode,
           players: [],
           turnIndex: 0,
-          votes: {}
+          votes: {},
+          mutedVoters: []
         };
         broadcastPersonalizedState();
         renderAll();
@@ -822,20 +1005,47 @@
 
       function applyVote(voterId, voteVal) {
         if (gameState.phase !== 'playing') return;
+        if ((gameState.mutedVoters || []).includes(voterId)) return;
         const curr = getCurrentPlayer();
-        if (!curr || curr.id === voterId) return; // Active guesser cannot vote
+        if (!curr || curr.id === voterId) return;
 
-        if (gameState.votes[voterId] === voteVal) {
-          delete gameState.votes[voterId];
-        } else {
-          gameState.votes[voterId] = voteVal;
-        }
+        if (gameState.votes[voterId] === voteVal) delete gameState.votes[voterId];
+        else gameState.votes[voterId] = voteVal;
         renderVotes();
       }
 
       /***********************************************************
-       * 4. RENDERING (ZERO FLICKER)
+       * 3. RENDERING
        ***********************************************************/
+      function buildLanguageSelectors() {
+        langGroup.innerHTML = '';
+        guideLangGroup.innerHTML = '';
+        DATA.LANGUAGES.forEach((l) => {
+          const b1 = document.createElement('button');
+          b1.type = 'button';
+          b1.className = 'seg-btn' + (l.id === setup.lang ? ' active' : '');
+          b1.dataset.val = l.id;
+          b1.textContent = l.label;
+          langGroup.appendChild(b1);
+
+          const b2 = document.createElement('button');
+          b2.type = 'button';
+          b2.className = 'seg-btn' + (l.id === guideLang ? ' active' : '');
+          b2.dataset.val = l.id;
+          b2.textContent = l.label;
+          guideLangGroup.appendChild(b2);
+        });
+      }
+
+      function renderGuideModal() {
+        const g = DATA.GUIDES[guideLang] || DATA.GUIDES.en;
+        guideTitle.textContent = g.title;
+        guideSteps.innerHTML = g.steps.map((s) => `<li>${s}</li>`).join('');
+        guideLangGroup.querySelectorAll('.seg-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.val === guideLang);
+        });
+      }
+
       function renderLobby() {
         lobbyView.classList.remove('hidden');
         gameView.classList.add('hidden');
@@ -844,25 +1054,29 @@
         minStatus.textContent = 'Lobby';
 
         if (!isEmbedded) {
-          lobbyDesc.textContent = 'Open this app inside a Free4Talk room to play with friends.';
+          lobbyDesc.textContent = 'Open inside a Free4Talk room to play with friends. Tap "How to Play" below for rules.';
           hostSetup.classList.add('hidden');
           return;
         }
 
         const count = room.participants.length;
         if (!isOwner()) {
-          lobbyDesc.textContent = 'Waiting for host to start the game...';
+          lobbyDesc.textContent = 'Waiting for host to start...';
           hostSetup.classList.add('hidden');
           return;
         }
 
         hostSetup.classList.remove('hidden');
         if (count < 2) {
-          lobbyDesc.textContent = 'Need at least 2 players in the room to start.';
+          lobbyDesc.textContent = 'Need at least 2 people in the room to start.';
           startBtn.disabled = true;
           startBtn.textContent = 'Waiting for Players (1/2)';
         } else {
-          lobbyDesc.textContent = `${count} players in room. Everyone gets a secret animal they can't see.`;
+          const activeCount = Math.min(setup.maxPlayers, count);
+          const specCount = count - activeCount;
+          lobbyDesc.textContent = specCount > 0
+            ? `${activeCount} players will play, ${specCount} will watch & vote.`
+            : `${count} players ready. Everyone gets a random animal or bird.`;
           startBtn.disabled = false;
           startBtn.textContent = 'Start Game';
         }
@@ -871,7 +1085,7 @@
       function renderHints() {
         hintsBox.classList.toggle('hidden', !showHints);
         if (!showHints) return;
-        const list = HINTS[gameState.lang] || HINTS.en;
+        const list = DATA.HINTS[gameState.lang] || DATA.HINTS.en;
         hintsBox.innerHTML = '';
         list.forEach((q) => {
           const span = document.createElement('span');
@@ -881,12 +1095,48 @@
         });
       }
 
+      function renderModList() {
+        modBox.classList.toggle('hidden', !showModBox || !isOwner());
+        if (!showModBox || !isOwner()) return;
+
+        modList.innerHTML = '';
+        const others = room.participants.filter((p) => p.id !== room.me.id);
+        if (!others.length) {
+          modList.innerHTML = '<div style="font-size:12px;color:var(--muted);">No other users in room.</div>';
+          return;
+        }
+
+        const mutedSet = new Set(gameState.mutedVoters || []);
+        others.forEach((p) => {
+          const row = document.createElement('div');
+          row.className = 'mod-row';
+          row.appendChild(createIdentity(p.id, 130));
+
+          const isMuted = mutedSet.has(p.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-sm ' + (isMuted ? 'green' : 'red');
+          btn.textContent = isMuted ? 'Unmute' : 'Mute Vote';
+          btn.onclick = () => hostToggleMuteVoter(p.id);
+          row.appendChild(btn);
+          modList.appendChild(row);
+        });
+      }
+
       function renderVotes() {
         const curr = getCurrentPlayer();
         const isMyTurn = Boolean(curr && curr.id === room.me.id);
-        const disabled = gameState.phase !== 'playing' || isMyTurn;
+        const amMuted = (gameState.mutedVoters || []).includes(room.me.id);
+        const amSpectator = !gameState.players.some((p) => p.id === room.me.id);
+        const disabled = gameState.phase !== 'playing' || isMyTurn || amMuted;
 
         votePanel.classList.toggle('hidden', gameState.phase !== 'playing');
+        mutedNotice.classList.toggle('hidden', !amMuted);
+        modVotersBtn.classList.toggle('hidden', !isOwner());
+
+        if (isMyTurn) voteRoleLabel.textContent = 'Listen & watch live answers:';
+        else if (amSpectator) voteRoleLabel.textContent = '👀 Spectator — vote honestly:';
+        else voteRoleLabel.textContent = 'Answer the question:';
 
         ['yes', 'no', 'maybe', 'close'].forEach((type) => {
           const btn = votePanel.querySelector(`.vote-btn.${type}`);
@@ -913,28 +1163,25 @@
         const isFinished = gameState.phase === 'finished';
         const isMyTurn = Boolean(!isFinished && curr && curr.id === room.me.id);
 
-        // Top banner
         if (isFinished) {
           turnPill.textContent = 'Finished';
           turnPill.classList.add('done');
           if (lastTurnRenderId !== '__DONE__') {
             lastTurnRenderId = '__DONE__';
-            turnUserSlot.innerHTML = '<span style="font-size:13.5px;font-weight:700;">All animals guessed!</span>';
+            turnUserSlot.innerHTML = '<span style="font-size:13px;font-weight:700;">Round complete!</span>';
           }
-          minStatus.textContent = 'Round finished';
+          minStatus.textContent = 'Finished';
         } else if (curr) {
           turnPill.textContent = isMyTurn ? 'Your Turn' : 'Asking';
           turnPill.classList.remove('done');
           if (lastTurnRenderId !== curr.id) {
             lastTurnRenderId = curr.id;
             turnUserSlot.innerHTML = '';
-            turnUserSlot.appendChild(createIdentity(curr.id, 130));
+            turnUserSlot.appendChild(createIdentity(curr.id, 120));
           }
-          minStatus.textContent = isMyTurn ? 'Your turn to guess!' : 'Playing';
+          minStatus.textContent = isMyTurn ? 'Your turn!' : 'Playing';
         }
 
-        // Action buttons
-        // Host can confirm anyone; if it's Host's own turn, another player can also confirm
         const canConfirm = !isFinished && curr && (isOwner() || (curr.id === getOwnerId() && room.me.id !== curr.id));
         const canNext = !isFinished && gameState.players.length > 1 && (isOwner() || isMyTurn);
 
@@ -944,8 +1191,8 @@
 
         renderHints();
 
-        // Player cards (rebuild DOM only if player list changes; otherwise patch in-place)
-        const structureKey = gameState.players.map((p) => p.id).join('|');
+        // Cards DOM (rebuild only if player list or owner role changed)
+        const structureKey = gameState.players.map((p) => p.id).join('|') + '|' + (isOwner() ? '1' : '0');
         if (structureKey !== lastCardsStructureKey) {
           lastCardsStructureKey = structureKey;
           cardsGrid.innerHTML = '';
@@ -953,14 +1200,31 @@
             const card = document.createElement('div');
             card.className = 'card';
             card.dataset.uid = p.id;
-            card.appendChild(createIdentity(p.id, 115));
+
+            const top = document.createElement('div');
+            top.className = 'card-top';
+            top.appendChild(createIdentity(p.id, 95));
+
+            if (isOwner()) {
+              const kick = document.createElement('button');
+              kick.type = 'button';
+              kick.className = 'kick-btn';
+              kick.title = 'Move player to spectator';
+              kick.textContent = '✕';
+              kick.onclick = () => hostKickPlayer(p.id);
+              top.appendChild(kick);
+            }
 
             const wordBox = document.createElement('div');
             wordBox.className = 'card-word';
+
+            card.appendChild(top);
             card.appendChild(wordBox);
             cardsGrid.appendChild(card);
           });
         }
+
+        scrollHint.classList.toggle('visible', gameState.players.length > 2);
 
         gameState.players.forEach((p, idx) => {
           const card = cardsGrid.querySelector(`.card[data-uid="${CSS.escape(p.id)}"]`);
@@ -968,6 +1232,9 @@
           const isTurnCard = !isFinished && idx === gameState.turnIndex;
           card.classList.toggle('is-turn', isTurnCard);
           card.classList.toggle('is-guessed', Boolean(p.guessed));
+
+          const kickEl = card.querySelector('.kick-btn');
+          if (kickEl) kickEl.classList.toggle('hidden', isFinished);
 
           const wordBox = card.querySelector('.card-word');
           const hide = p.id === room.me.id && !p.guessed && !isFinished;
@@ -980,9 +1247,14 @@
               ${p.guessed ? '<div class="card-sub">✓ Guessed</div>' : ''}
             `;
           }
+
+          if (isTurnCard && window.innerWidth <= 640) {
+            try { card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (_) {}
+          }
         });
 
         renderVotes();
+        renderModList();
       }
 
       function renderAll() {
@@ -992,47 +1264,58 @@
       }
 
       /***********************************************************
-       * 5. EVENTS & FREE4TALK MESSAGE HANDLER
+       * 4. EVENTS & MESSAGE HANDLER
        ***********************************************************/
-      function bindSegment(groupId, key) {
-        const el = document.getElementById(groupId);
-        el.addEventListener('click', (e) => {
+      function bindSegment(groupEl, key, isNum) {
+        groupEl.addEventListener('click', (e) => {
           const btn = e.target.closest('.seg-btn');
           if (!btn) return;
-          setup[key] = btn.dataset.val;
-          el.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          setup[key] = isNum ? Number(btn.dataset.val) : btn.dataset.val;
+          groupEl.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          if (key === 'lang') guideLang = setup.lang;
+          renderLobby();
         });
       }
-      bindSegment('langGroup', 'lang');
-      bindSegment('levelGroup', 'level');
-      bindSegment('modeGroup', 'mode');
+
+      buildLanguageSelectors();
+      bindSegment(langGroup, 'lang', false);
+      bindSegment(document.getElementById('levelGroup'), 'level', false);
+      bindSegment(document.getElementById('maxPlayersGroup'), 'maxPlayers', true);
+
+      guideLangGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        guideLang = btn.dataset.val;
+        renderGuideModal();
+      });
+
+      infoBtn.onclick = () => {
+        renderGuideModal();
+        infoModal.classList.add('open');
+      };
+      closeInfoBtn.onclick = () => infoModal.classList.remove('open');
+      infoModal.onclick = (e) => { if (e.target === infoModal) infoModal.classList.remove('open'); };
 
       startBtn.onclick = startGame;
-
-      hintsBtn.onclick = () => {
-        showHints = !showHints;
-        renderHints();
-      };
+      hintsBtn.onclick = () => { showHints = !showHints; renderHints(); };
+      modVotersBtn.onclick = () => { showModBox = !showModBox; renderModList(); };
+      newRoundBtn.onclick = hostResetToLobby;
 
       correctBtn.onclick = () => {
-        if (isOwner()) {
-          hostMarkCorrect();
-        } else {
+        if (isOwner()) hostMarkCorrect();
+        else {
           const ownerId = getOwnerId();
           if (ownerId) sendRoomMessage({ type: 'REQ_CORRECT' }, [ownerId]);
         }
       };
 
       nextTurnBtn.onclick = () => {
-        if (isOwner()) {
-          hostAdvanceTurn();
-        } else {
+        if (isOwner()) hostAdvanceTurn();
+        else {
           const ownerId = getOwnerId();
           if (ownerId) sendRoomMessage({ type: 'REQ_NEXT_TURN' }, [ownerId]);
         }
       };
-
-      newRoundBtn.onclick = hostResetToLobby;
 
       votePanel.addEventListener('click', (e) => {
         const btn = e.target.closest('.vote-btn');
@@ -1050,30 +1333,24 @@
           if (isOwner()) broadcastPersonalizedState([senderId]);
           return;
         }
-
         if (data.type === 'SYNC_STATE' && data.state) {
           room.hasSynced = true;
           gameState = data.state;
           renderAll();
           return;
         }
-
         if (data.type === 'VOTE' && ['yes', 'no', 'maybe', 'close'].includes(data.vote)) {
           applyVote(senderId, data.vote);
           return;
         }
-
         if (data.type === 'REQ_NEXT_TURN' && isOwner()) {
           const curr = getCurrentPlayer();
           if (curr && curr.id === senderId) hostAdvanceTurn();
           return;
         }
-
         if (data.type === 'REQ_CORRECT' && isOwner()) {
           const curr = getCurrentPlayer();
-          if (curr && curr.id === room.me.id && senderId !== room.me.id) {
-            hostMarkCorrect();
-          }
+          if (curr && curr.id === room.me.id && senderId !== room.me.id) hostMarkCorrect();
         }
       }
 
@@ -1109,13 +1386,12 @@
                 if (self && self.role === 'OWNER') room.me.role = 'OWNER';
               }
 
-              // If active turn player left the room mid-game, auto-skip to next
+              // If active turn player left mid-game, auto-kick/advance
               if (isOwner() && gameState.phase === 'playing') {
                 const activeIds = new Set(room.participants.map((p) => p.id));
                 const curr = getCurrentPlayer();
                 if (curr && !activeIds.has(curr.id)) {
-                  curr.guessed = true;
-                  hostAdvanceTurn();
+                  hostKickPlayer(curr.id);
                   return;
                 }
               }
